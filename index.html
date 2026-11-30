@@ -1,284 +1,321 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-theme="noir">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
-  <title>Rafa Alfaraby (@r1wby) — ID Card & Portofolio</title>
+  <title>Rafa Alfaraby (@r1wby) — Portofolio</title>
   <style>
     :root {
-      --nitro-primary: #5865f2;
-      --nitro-accent: #38bdf8;
-      --nitro-tint-top: rgba(88, 101, 242, 0.34);
-      --nitro-tint-bottom: rgba(56, 189, 248, 0.22);
-      --nitro-glow: rgba(88, 101, 242, 0.42);
-      --bg-outer: #090a0c;
-      --card-base: #111214;
-      --surface-1: rgba(30, 31, 34, 0.86);
-      --surface-2: rgba(43, 45, 49, 0.88);
-      --surface-hover: rgba(53, 55, 60, 0.95);
-      --text-main: #f2f3f5;
-      --text-sub: #b5bac1;
-      --text-muted: #949ba4;
-      --online: #23a55a;
-      --border-line: rgba(255, 255, 255, 0.08);
+      /* Default: Noir B&W (Obsidian & Silver) */
+      --bg-page: #050506;
+      --bg-ambient-1: rgba(255, 255, 255, 0.06);
+      --bg-ambient-2: rgba(161, 161, 170, 0.04);
+      --rim-gradient: linear-gradient(155deg, rgba(255, 255, 255, 0.32) 0%, rgba(255, 255, 255, 0.05) 45%, rgba(255, 255, 255, 0.18) 100%);
+      --card-bg: #0c0c0e;
+      --card-tint: linear-gradient(180deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.015) 38%, rgba(12, 12, 14, 0.98) 100%);
+      --surface-1: rgba(24, 24, 27, 0.72);
+      --surface-2: rgba(34, 34, 38, 0.68);
+      --surface-elevated: rgba(46, 46, 52, 0.85);
+      --border-hairline: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text-primary: #fafafa;
+      --text-secondary: #a1a1aa;
+      --text-muted: #71717a;
+      --btn-bg: #fafafa;
+      --btn-text: #09090b;
+      --pill-bg: rgba(255, 255, 255, 0.08);
+      --banner-bg: linear-gradient(135deg, #09090b 0%, #18181b 45%, #27272a 100%);
+      --banner-sheen: radial-gradient(circle at 75% 25%, rgba(255, 255, 255, 0.22), transparent 55%);
+      --shadow-card: 0 32px 80px -16px rgba(0, 0, 0, 0.88);
+      --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    [data-theme="paper"] {
+      /* Alternate: Paper B&W (Alabaster & Carbon Ink) */
+      --bg-page: #ededf0;
+      --bg-ambient-1: rgba(0, 0, 0, 0.05);
+      --bg-ambient-2: rgba(0, 0, 0, 0.03);
+      --rim-gradient: linear-gradient(155deg, rgba(0, 0, 0, 0.16) 0%, rgba(0, 0, 0, 0.04) 50%, rgba(0, 0, 0, 0.12) 100%);
+      --card-bg: #fafafa;
+      --card-tint: linear-gradient(180deg, rgba(0, 0, 0, 0.03) 0%, rgba(250, 250, 250, 0.95) 45%, #fafafa 100%);
+      --surface-1: rgba(244, 244, 246, 0.85);
+      --surface-2: rgba(235, 235, 239, 0.85);
+      --surface-elevated: #ffffff;
+      --border-hairline: rgba(0, 0, 0, 0.07);
+      --border-strong: rgba(0, 0, 0, 0.14);
+      --text-primary: #09090b;
+      --text-secondary: #52525b;
+      --text-muted: #71717a;
+      --btn-bg: #09090b;
+      --btn-text: #fafafa;
+      --pill-bg: rgba(0, 0, 0, 0.06);
+      --banner-bg: linear-gradient(135deg, #18181b 0%, #27272a 55%, #3f3f46 100%);
+      --banner-sheen: radial-gradient(circle at 75% 25%, rgba(255, 255, 255, 0.28), transparent 58%);
+      --shadow-card: 0 28px 70px -16px rgba(0, 0, 0, 0.16);
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: "gg sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
       -webkit-tap-highlight-color: transparent;
     }
 
     body {
       min-height: 100vh;
-      background-color: var(--bg-outer);
+      background-color: var(--bg-page);
       background-image:
-        radial-gradient(circle at 18% 12%, var(--nitro-tint-top), transparent 46%),
-        radial-gradient(circle at 82% 88%, var(--nitro-tint-bottom), transparent 48%);
-      color: var(--text-main);
-      padding: 16px 12px 44px;
+        radial-gradient(ellipse 80% 50% at 50% -10%, var(--bg-ambient-1), transparent),
+        radial-gradient(circle at 85% 90%, var(--bg-ambient-2), transparent 50%);
+      color: var(--text-primary);
+      padding: 18px 14px 48px;
       display: flex;
       justify-content: center;
       align-items: flex-start;
-      transition: background 0.35s ease;
+      transition: background-color 0.45s var(--ease-smooth), color 0.35s var(--ease-smooth);
     }
 
-    /* Outer Animated Nitro Gradient Border */
-    .nitro-border {
+    /* 1px Luminous Monochrome Nitro Rim */
+    .nitro-rim {
       width: 100%;
-      max-width: 440px;
-      padding: 3px;
-      border-radius: 28px;
-      background: linear-gradient(145deg, var(--nitro-primary), var(--nitro-accent), var(--nitro-primary));
-      background-size: 220% 220%;
-      animation: nitroBorderFlow 6s ease infinite;
-      box-shadow:
-        0 24px 60px rgba(0, 0, 0, 0.72),
-        0 0 36px var(--nitro-glow);
+      max-width: 430px;
+      padding: 1px;
+      border-radius: 32px;
+      background: var(--rim-gradient);
+      box-shadow: var(--shadow-card);
+      opacity: 0;
+      transform: translateY(16px) scale(0.985);
+      animation: cardEnter 0.75s var(--ease-spring) forwards;
+      transition: box-shadow 0.45s var(--ease-smooth);
     }
 
-    @keyframes nitroBorderFlow {
-      0%, 100% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
+    @keyframes cardEnter {
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
     }
 
-    .profile-card {
+    .profile-shell {
       position: relative;
-      background: var(--card-base);
-      border-radius: 25px;
+      background: var(--card-bg);
+      border-radius: 31px;
       overflow: hidden;
+      transition: background-color 0.45s var(--ease-smooth);
     }
 
-    /* Two-Tone Nitro Inner Gradient Overlay */
-    .nitro-backdrop {
+    .profile-tint {
       position: absolute;
       inset: 0;
-      background: linear-gradient(
-        180deg,
-        var(--nitro-tint-top) 0%,
-        var(--nitro-tint-bottom) 48%,
-        rgba(17, 18, 20, 0.96) 100%
-      );
+      background: var(--card-tint);
       pointer-events: none;
       z-index: 0;
     }
 
-    /* Nitro Profile Effect (Floating Cyber Sparkles) */
-    .profile-fx {
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 290px;
-      pointer-events: none;
-      z-index: 1;
-      overflow: hidden;
-      opacity: 0.85;
-      transition: opacity 0.25s ease;
-    }
-
-    .profile-fx.off {
-      opacity: 0;
-    }
-
-    .spark {
-      position: absolute;
-      width: 4px;
-      height: 4px;
-      border-radius: 50%;
-      background: #ffffff;
-      box-shadow: 0 0 10px var(--nitro-accent), 0 0 18px var(--nitro-primary);
-      animation: floatSpark 5.5s ease-in-out infinite;
-    }
-
-    .spark:nth-child(1) { top: 24px; left: 14%; animation-delay: 0s; }
-    .spark:nth-child(2) { top: 68px; left: 78%; width: 5px; height: 5px; animation-delay: 1.1s; }
-    .spark:nth-child(3) { top: 112px; left: 42%; animation-delay: 2.2s; }
-    .spark:nth-child(4) { top: 158px; left: 86%; width: 3px; height: 3px; animation-delay: 0.7s; }
-    .spark:nth-child(5) { top: 195px; left: 22%; width: 5px; height: 5px; animation-delay: 1.8s; }
-    .spark:nth-child(6) { top: 44px; left: 56%; width: 3px; height: 3px; animation-delay: 3.1s; }
-
-    @keyframes floatSpark {
-      0%, 100% { transform: translateY(0) scale(0.85); opacity: 0.35; }
-      50% { transform: translateY(-14px) scale(1.25); opacity: 1; }
-    }
-
-    /* Animated Banner */
+    /* Fluid Monochrome Banner */
     .banner {
       position: relative;
-      height: 132px;
-      background: linear-gradient(125deg, #171936 0%, var(--nitro-primary) 52%, var(--nitro-accent) 100%);
+      height: 146px;
+      background: var(--banner-bg);
       overflow: hidden;
     }
 
-    .banner-mesh {
+    /* Slow Silk Light Wave inside Banner */
+    .banner-aurora {
       position: absolute;
-      inset: -50%;
-      background-image:
-        radial-gradient(rgba(255, 255, 255, 0.32) 1.5px, transparent 1.5px),
-        linear-gradient(to right, rgba(255, 255, 255, 0.08) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
-      background-size: 26px 26px, 26px 26px, 26px 26px;
-      animation: bannerPan 20s linear infinite;
+      inset: -30%;
+      background:
+        var(--banner-sheen),
+        radial-gradient(circle at 20% 80%, rgba(255, 255, 255, 0.12), transparent 50%);
+      animation: silkDrift 12s ease-in-out infinite alternate;
+      pointer-events: none;
     }
 
-    @keyframes bannerPan {
-      from { transform: translate(0, 0); }
-      to { transform: translate(26px, 26px); }
+    @keyframes silkDrift {
+      0% { transform: translate(-4%, -2%) scale(1); }
+      100% { transform: translate(5%, 4%) scale(1.08); }
     }
 
-    .banner-fade {
+    /* Subtle floating dust motes */
+    .mote {
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.65);
+      box-shadow: 0 0 8px rgba(255, 255, 255, 0.8);
+      animation: moteFloat 6s ease-in-out infinite;
+      pointer-events: none;
+    }
+    .mote:nth-child(2) { top: 28%; left: 22%; animation-delay: 0s; }
+    .mote:nth-child(3) { top: 52%; left: 74%; width: 4px; height: 4px; animation-delay: 1.5s; }
+    .mote:nth-child(4) { top: 34%; left: 86%; width: 2px; height: 2px; animation-delay: 2.8s; }
+    .mote:nth-child(5) { top: 68%; left: 48%; animation-delay: 0.9s; }
+
+    @keyframes moteFloat {
+      0%, 100% { transform: translateY(0) scale(0.8); opacity: 0.25; }
+      50% { transform: translateY(-10px) scale(1.2); opacity: 0.9; }
+    }
+
+    .banner-vignette {
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(0, 0, 0, 0.06) 0%, rgba(17, 18, 20, 0.58) 100%);
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.1) 0%, rgba(0, 0, 0, 0.45) 100%);
     }
 
-    /* Top Controls on Banner */
-    .banner-top {
+    /* Top Banner Bar */
+    .banner-bar {
       position: absolute;
-      top: 12px;
-      left: 12px;
-      right: 12px;
+      top: 14px;
+      left: 16px;
+      right: 16px;
       z-index: 3;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
     }
 
-    .nitro-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      background: rgba(17, 18, 20, 0.72);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      padding: 5px 10px;
-      border-radius: 999px;
-      font-size: 10.5px;
-      font-weight: 800;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      color: #ffffff;
-    }
-
-    .theme-bar {
+    .nitro-chip {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: rgba(17, 18, 20, 0.72);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      padding: 4px 8px;
+      padding: 5px 11px;
       border-radius: 999px;
+      background: rgba(15, 15, 18, 0.55);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #fafafa;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
     }
 
-    .swatch {
-      width: 15px;
-      height: 15px;
-      border-radius: 50%;
-      border: 1.5px solid rgba(255, 255, 255, 0.85);
-      cursor: pointer;
-      transition: transform 0.15s;
+    /* Smooth B&W Mode Switcher (Noir / Paper) */
+    .mode-switch {
+      position: relative;
+      display: inline-grid;
+      grid-template-columns: 1fr 1fr;
+      padding: 3px;
+      border-radius: 999px;
+      background: rgba(15, 15, 18, 0.55);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
     }
 
-    .swatch:active {
-      transform: scale(0.85);
+    .mode-thumb {
+      position: absolute;
+      top: 3px;
+      bottom: 3px;
+      left: 3px;
+      width: calc(50% - 3px);
+      border-radius: 999px;
+      background: #fafafa;
+      transition: transform 0.35s var(--ease-spring);
+      z-index: 0;
     }
 
-    .fx-btn {
-      background: rgba(255, 255, 255, 0.12);
+    [data-theme="paper"] .mode-thumb {
+      transform: translateX(100%);
+    }
+
+    .mode-opt {
+      position: relative;
+      z-index: 1;
       border: none;
-      color: #ffffff;
+      background: transparent;
       font-size: 10px;
       font-weight: 700;
-      padding: 2px 6px;
-      border-radius: 6px;
+      padding: 3px 9px;
       cursor: pointer;
+      color: rgba(255, 255, 255, 0.75);
+      transition: color 0.3s var(--ease-smooth);
     }
 
-    /* Avatar + Decoration + Status Bubble */
-    .avatar-row {
+    .mode-opt.active {
+      color: #09090b;
+    }
+
+    /* Avatar & Custom Status */
+    .hero-row {
       position: relative;
       z-index: 3;
-      padding: 0 16px;
-      margin-top: -48px;
+      padding: 0 20px;
+      margin-top: -50px;
       display: flex;
       align-items: flex-end;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
     }
 
-    .avatar-wrap {
+    .avatar-stage {
       position: relative;
-      width: 94px;
-      height: 94px;
+      width: 98px;
+      height: 98px;
       flex-shrink: 0;
     }
 
-    .avatar-ring {
+    /* Slow Liquid Silver Orbital Ring */
+    .avatar-halo {
       position: absolute;
-      inset: -5px;
+      inset: -3px;
       border-radius: 50%;
       background: conic-gradient(
         from 0deg,
-        var(--nitro-accent),
-        var(--nitro-primary),
-        #ffffff,
-        var(--nitro-accent)
+        rgba(255, 255, 255, 0.95),
+        rgba(255, 255, 255, 0.12) 35%,
+        rgba(255, 255, 255, 0.65) 65%,
+        rgba(255, 255, 255, 0.08) 85%,
+        rgba(255, 255, 255, 0.95)
       );
-      animation: rotateRing 4.5s linear infinite;
+      animation: orbitSlow 10s linear infinite;
       z-index: 1;
     }
 
-    @keyframes rotateRing {
+    [data-theme="paper"] .avatar-halo {
+      background: conic-gradient(
+        from 0deg,
+        #09090b,
+        rgba(9, 9, 11, 0.12) 35%,
+        #52525b 65%,
+        rgba(9, 9, 11, 0.08) 85%,
+        #09090b
+      );
+    }
+
+    @keyframes orbitSlow {
       to { transform: rotate(360deg); }
     }
 
-    .avatar-inner {
+    .avatar-cutout {
       position: relative;
       z-index: 2;
       width: 100%;
       height: 100%;
       border-radius: 50%;
-      padding: 5px;
-      background: var(--card-base);
+      padding: 4px;
+      background: var(--card-bg);
+      transition: background-color 0.45s var(--ease-smooth);
     }
 
-    .avatar-img {
+    .avatar-photo {
       width: 100%;
       height: 100%;
       border-radius: 50%;
       object-fit: cover;
       display: block;
-      background: #2b2d31;
+      filter: contrast(1.03);
+      background: #27272a;
     }
 
-    .online-dot {
+    /* Breathing Online Status Dot */
+    .status-indicator {
       position: absolute;
       bottom: 3px;
       right: 3px;
@@ -286,221 +323,309 @@
       width: 22px;
       height: 22px;
       border-radius: 50%;
-      background: var(--online);
-      border: 4px solid var(--card-base);
+      background: var(--btn-bg);
+      border: 4px solid var(--card-bg);
+      transition: background-color 0.45s var(--ease-smooth), border-color 0.45s var(--ease-smooth);
     }
 
-    /* Custom Status Thought Bubble */
-    .thought-bubble {
+    .status-indicator::after {
+      content: "";
+      position: absolute;
+      inset: 2px;
+      border-radius: 50%;
+      background: #22c55e;
+      animation: pulseSoft 2.8s ease-in-out infinite;
+    }
+
+    @keyframes pulseSoft {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.65; transform: scale(0.86); }
+    }
+
+    /* Glass Status Bubble */
+    .status-pill {
       position: relative;
       background: var(--surface-1);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid var(--border-line);
-      border-radius: 16px;
-      padding: 8px 12px;
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--border-hairline);
+      border-radius: 18px;
+      padding: 9px 13px;
       font-size: 11.5px;
       font-weight: 600;
-      color: var(--text-main);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.38);
+      color: var(--text-primary);
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.25);
       margin-bottom: 6px;
+      transition: transform 0.25s var(--ease-spring), background-color 0.4s;
     }
 
-    .thought-bubble::before {
+    .status-pill:hover {
+      transform: translateY(-2px);
+    }
+
+    .status-pill::before {
       content: "";
       position: absolute;
       left: -6px;
-      bottom: 9px;
-      width: 10px;
-      height: 10px;
+      bottom: 10px;
+      width: 9px;
+      height: 9px;
       border-radius: 50%;
       background: var(--surface-1);
-      border-left: 1px solid var(--border-line);
-      border-bottom: 1px solid var(--border-line);
+      border-left: 1px solid var(--border-hairline);
+      border-bottom: 1px solid var(--border-hairline);
     }
 
-    /* Body Container */
-    .content {
+    /* Main Content Flow */
+    .main-body {
       position: relative;
       z-index: 2;
-      padding: 12px 16px 20px;
+      padding: 16px 20px 24px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 16px;
     }
 
-    /* Name, Username & Badges */
-    .identity-header {
+    /* Identity Block */
+    .id-header {
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 5px;
     }
 
-    .name-line {
+    .title-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
-    .display-name {
-      font-size: 22px;
+    .user-fullname {
+      font-size: 23px;
       font-weight: 800;
-      letter-spacing: -0.015em;
-      color: #ffffff;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      color: var(--text-primary);
     }
 
-    .badge-strip {
+    .badge-dock {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 4px;
+      padding: 4px 8px;
+      border-radius: 12px;
       background: var(--surface-1);
-      border: 1px solid var(--border-line);
-      padding: 5px 9px;
-      border-radius: 11px;
+      border: 1px solid var(--border-hairline);
     }
 
-    .dc-badge {
+    .badge-item {
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
       display: flex;
       align-items: center;
       justify-content: center;
-      width: 18px;
-      height: 18px;
+      color: var(--text-primary);
       cursor: pointer;
-      transition: transform 0.15s;
+      transition: background-color 0.2s, transform 0.2s var(--ease-spring);
     }
 
-    .dc-badge:active {
-      transform: scale(0.88);
+    .badge-item:hover {
+      background: var(--pill-bg);
+      transform: translateY(-1.5px);
     }
 
-    .sub-line {
+    .badge-item:active {
+      transform: scale(0.9);
+    }
+
+    .meta-row {
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 8px;
       flex-wrap: wrap;
       font-size: 13px;
-      color: var(--text-sub);
       font-weight: 500;
+      color: var(--text-secondary);
     }
 
-    .clan-tag {
+    .guild-tag {
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 6px;
-      padding: 2px 7px;
+      padding: 2px 8px;
+      border-radius: 7px;
+      background: var(--pill-bg);
+      border: 1px solid var(--border-hairline);
       font-size: 11px;
       font-weight: 700;
-      color: #ffffff;
+      letter-spacing: 0.02em;
+      color: var(--text-primary);
     }
 
-    .badge-toast {
-      display: none;
+    /* Smooth Floating Badge Tooltip */
+    .tooltip-bar {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transform: translateY(-4px);
+      transition: all 0.32s var(--ease-spring);
+    }
+
+    .tooltip-bar.visible {
+      max-height: 44px;
+      opacity: 1;
+      transform: translateY(0);
+      margin-top: 4px;
+    }
+
+    .tooltip-inner {
       font-size: 11.5px;
       font-weight: 600;
-      color: #e0f2fe;
-      background: rgba(2, 132, 199, 0.22);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      padding: 6px 10px;
-      border-radius: 10px;
-      margin-top: 2px;
+      color: var(--text-primary);
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      border-radius: 11px;
+      padding: 7px 11px;
     }
 
-    .badge-toast.show {
-      display: block;
-    }
-
-    /* Discord Profile Navigation Tabs */
-    .tab-nav {
+    /* Fluid Sliding Segmented Tabs */
+    .segmented-tabs {
+      position: relative;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      background: var(--surface-1);
-      border: 1px solid var(--border-line);
-      border-radius: 13px;
       padding: 4px;
-      gap: 4px;
+      border-radius: 15px;
+      background: var(--surface-1);
+      border: 1px solid var(--border-hairline);
     }
 
-    .tab-btn {
+    .tab-glider {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      left: 4px;
+      width: calc((100% - 8px) / 3);
+      border-radius: 11px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border-hairline);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+      transition: transform 0.38s var(--ease-spring);
+      z-index: 0;
+    }
+
+    .seg-btn {
+      position: relative;
+      z-index: 1;
       border: none;
       background: transparent;
-      color: var(--text-muted);
+      padding: 9px 6px;
       font-size: 12px;
       font-weight: 700;
-      padding: 8px 6px;
-      border-radius: 9px;
+      color: var(--text-muted);
       cursor: pointer;
-      transition: background 0.15s, color 0.15s;
+      transition: color 0.25s var(--ease-smooth);
     }
 
-    .tab-btn.active {
-      background: var(--surface-hover);
-      color: #ffffff;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+    .seg-btn.active {
+      color: var(--text-primary);
     }
 
-    .tab-pane {
+    /* Smooth Panel Views */
+    .view-section {
       display: none;
       flex-direction: column;
-      gap: 11px;
+      gap: 14px;
     }
 
-    .tab-pane.active {
+    .view-section.active {
       display: flex;
+      animation: paneSmoothIn 0.42s var(--ease-spring) forwards;
     }
 
-    /* Section Card */
-    .dc-panel {
+    @keyframes paneSmoothIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Frosted Monochrome Cards */
+    .glass-box {
       background: var(--surface-1);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid var(--border-line);
-      border-radius: 16px;
-      padding: 13px 14px;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border-hairline);
+      border-radius: 20px;
+      padding: 16px;
+      transition: border-color 0.25s var(--ease-smooth), background-color 0.4s;
     }
 
-    .panel-title {
-      font-size: 11px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--text-sub);
-      margin-bottom: 9px;
+    .glass-box:hover {
+      border-color: var(--border-strong);
+    }
+
+    .box-label {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 12px;
     }
 
-    /* ID Card Grid */
-    .id-grid {
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-primary);
+      background: var(--pill-bg);
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    /* Clean ID Card Tiles */
+    .id-bento {
       display: grid;
       grid-template-columns: 1.15fr 0.85fr;
-      gap: 8px;
+      gap: 10px;
     }
 
-    .id-cell {
+    .bento-tile {
       background: var(--surface-2);
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      border-radius: 11px;
-      padding: 9px 11px;
+      border: 1px solid var(--border-hairline);
+      border-radius: 14px;
+      padding: 11px 13px;
+      transition: transform 0.25s var(--ease-spring), border-color 0.25s;
     }
 
-    .id-cell.full {
+    .bento-tile:hover {
+      transform: translateY(-1.5px);
+      border-color: var(--border-strong);
+    }
+
+    .bento-tile.span-2 {
       grid-column: span 2;
     }
 
-    .cell-head {
+    .tile-meta {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 3px;
+      margin-bottom: 4px;
     }
 
-    .cell-key {
+    .tile-k {
       font-size: 10px;
       font-weight: 700;
       text-transform: uppercase;
@@ -508,503 +633,540 @@
       color: var(--text-muted);
     }
 
-    .cell-val {
-      font-size: 13.5px;
+    .tile-v {
+      font-size: 14px;
       font-weight: 700;
-      color: #ffffff;
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
     }
 
-    .copy-btn {
-      border: none;
-      background: var(--nitro-primary);
-      color: #ffffff;
+    .pill-copy {
+      border: 1px solid var(--border-strong);
+      background: var(--btn-bg);
+      color: var(--btn-text);
       font-size: 10px;
       font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 6px;
+      padding: 3px 9px;
+      border-radius: 999px;
       cursor: pointer;
+      transition: transform 0.2s var(--ease-spring), opacity 0.2s;
     }
 
-    .copy-btn:active {
+    .pill-copy:active {
+      transform: scale(0.92);
+    }
+
+    /* Bio & Monochrome Roles */
+    .bio-copy {
+      font-size: 13.5px;
+      line-height: 1.62;
+      color: var(--text-secondary);
+    }
+
+    .bio-copy em {
+      color: var(--text-primary);
+      font-style: normal;
+      font-weight: 600;
+    }
+
+    .role-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 10px;
+    }
+
+    .mono-role {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 11px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-hairline);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+      transition: transform 0.2s var(--ease-spring), border-color 0.2s;
+    }
+
+    .mono-role:hover {
+      transform: translateY(-1px);
+      border-color: var(--border-strong);
+    }
+
+    .mono-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--text-primary);
       opacity: 0.85;
     }
 
-    /* Bio & Roles */
-    .bio-text {
-      font-size: 13px;
-      line-height: 1.56;
-      color: #dbdee1;
-    }
-
-    .roles-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 8px;
-    }
-
-    .role-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--surface-2);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 7px;
-      padding: 4px 9px;
-      font-size: 11.5px;
-      font-weight: 600;
-      color: var(--text-main);
-    }
-
-    .role-circle {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-    }
-
-    /* Rich Presence Activity Cards */
-    .rp-list {
+    /* Smooth Rich Presence Cards */
+    .rp-stack {
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 10px;
     }
 
-    .rp-card {
+    .rp-item {
       background: var(--surface-2);
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      border-radius: 13px;
-      padding: 11px 12px;
+      border: 1px solid var(--border-hairline);
+      border-radius: 16px;
+      padding: 13px 14px;
       display: flex;
-      gap: 11px;
+      gap: 13px;
       align-items: flex-start;
+      transition: transform 0.28s var(--ease-spring), border-color 0.25s, background-color 0.25s;
     }
 
-    .rp-art {
+    .rp-item:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+    }
+
+    .rp-item:active {
+      transform: scale(0.985);
+    }
+
+    .rp-thumb {
       position: relative;
-      width: 44px;
-      height: 44px;
-      border-radius: 11px;
-      background: linear-gradient(135deg, var(--nitro-primary), var(--nitro-accent));
+      width: 46px;
+      height: 46px;
+      border-radius: 13px;
+      background: var(--btn-bg);
+      color: var(--btn-text);
       display: flex;
       align-items: center;
       justify-content: center;
-      color: #ffffff;
       flex-shrink: 0;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
     }
 
-    .rp-live {
+    .rp-status {
       position: absolute;
       bottom: -3px;
       right: -3px;
-      width: 15px;
-      height: 15px;
+      width: 14px;
+      height: 14px;
       border-radius: 50%;
-      background: var(--online);
-      border: 2.5px solid #2b2d31;
+      background: #22c55e;
+      border: 2.5px solid var(--card-bg);
     }
 
-    .rp-body {
+    .rp-content {
       flex: 1;
       min-width: 0;
     }
 
-    .rp-top {
+    .rp-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 6px;
-      margin-bottom: 2px;
+      gap: 8px;
+      margin-bottom: 3px;
     }
 
-    .rp-title {
-      font-size: 13.5px;
+    .rp-name {
+      font-size: 14px;
       font-weight: 700;
-      color: #ffffff;
+      color: var(--text-primary);
     }
 
-    .rp-badge {
-      font-size: 9.5px;
+    .rp-chip {
+      font-size: 10px;
       font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 5px;
-      background: rgba(56, 189, 248, 0.16);
-      color: #7dd3fc;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--pill-bg);
+      border: 1px solid var(--border-hairline);
+      color: var(--text-primary);
       white-space: nowrap;
     }
 
-    .rp-sub {
-      font-size: 11.5px;
+    .rp-role {
+      font-size: 12px;
       font-weight: 600;
-      color: var(--text-sub);
+      color: var(--text-primary);
+      opacity: 0.85;
       margin-bottom: 4px;
     }
 
-    .rp-desc {
-      font-size: 12px;
-      line-height: 1.48;
-      color: var(--text-muted);
-    }
-
-    .rp-timer {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      margin-top: 6px;
-      font-size: 10.5px;
-      font-weight: 700;
-      color: #4ade80;
+    .rp-detail {
+      font-size: 12.5px;
+      line-height: 1.52;
+      color: var(--text-secondary);
     }
 
     /* Connections Tab */
-    .conn-card {
+    .conn-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       text-decoration: none;
       background: var(--surface-2);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 13px;
-      padding: 12px 13px;
-      color: #ffffff;
-      transition: background 0.15s;
+      border: 1px solid var(--border-hairline);
+      border-radius: 16px;
+      padding: 14px 15px;
+      color: var(--text-primary);
+      transition: transform 0.25s var(--ease-spring), border-color 0.25s;
     }
 
-    .conn-card:hover {
-      background: var(--surface-hover);
+    .conn-row:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
     }
 
-    .conn-left {
+    .conn-row:hover .arrow-ext {
+      transform: translate(2px, -2px);
+    }
+
+    .conn-info {
       display: flex;
       align-items: center;
-      gap: 11px;
+      gap: 12px;
     }
 
-    .conn-title {
-      font-size: 13.5px;
+    .conn-user {
+      font-size: 14px;
       font-weight: 700;
       display: flex;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
     }
 
-    .conn-meta {
-      font-size: 11px;
-      color: var(--text-muted);
-      margin-top: 1px;
+    .conn-sub {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      margin-top: 2px;
     }
 
-    .share-btn {
+    .arrow-ext {
+      color: var(--text-secondary);
+      transition: transform 0.25s var(--ease-spring);
+    }
+
+    .cta-share {
       width: 100%;
       border: none;
-      border-radius: 12px;
-      padding: 12px;
-      background: var(--nitro-primary);
-      color: #ffffff;
+      border-radius: 15px;
+      padding: 14px;
+      background: var(--btn-bg);
+      color: var(--btn-text);
       font-size: 13px;
       font-weight: 700;
+      letter-spacing: -0.01em;
       cursor: pointer;
+      transition: transform 0.2s var(--ease-spring), opacity 0.2s;
     }
 
-    .share-btn:active {
-      opacity: 0.88;
+    .cta-share:hover {
+      opacity: 0.92;
     }
 
-    .footer-note {
+    .cta-share:active {
+      transform: scale(0.975);
+    }
+
+    .card-footer {
       text-align: center;
       font-size: 11px;
+      font-weight: 500;
       color: var(--text-muted);
       padding-top: 2px;
     }
   </style>
 </head>
 <body>
-  <div class="nitro-border">
-    <main class="profile-card">
-      <div class="nitro-backdrop"></div>
-
-      <!-- Nitro Profile Effect Sparkles -->
-      <div class="profile-fx" id="profileFx">
-        <span class="spark"></span>
-        <span class="spark"></span>
-        <span class="spark"></span>
-        <span class="spark"></span>
-        <span class="spark"></span>
-        <span class="spark"></span>
-      </div>
+  <div class="nitro-rim">
+    <main class="profile-shell">
+      <div class="profile-tint"></div>
 
       <!-- BANNER -->
       <header class="banner">
-        <div class="banner-mesh"></div>
-        <div class="banner-fade"></div>
+        <div class="banner-aurora"></div>
+        <span class="mote"></span>
+        <span class="mote"></span>
+        <span class="mote"></span>
+        <span class="mote"></span>
+        <div class="banner-vignette"></div>
 
-        <div class="banner-top">
-          <span class="nitro-tag">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="#38bdf8"><path d="M12 2L3 9l9 13 9-13-9-7z"/></svg>
-            NITRO PROFILE
+        <div class="banner-bar">
+          <span class="nitro-chip">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L3 9l9 13 9-13-9-7z"/></svg>
+            NITRO • B&amp;W
           </span>
 
-          <div class="theme-bar" title="Ganti Tema Warna Nitro">
-            <button type="button" class="swatch" style="background: linear-gradient(135deg,#5865f2,#38bdf8);" data-p="#5865f2" data-a="#38bdf8" data-t="rgba(88,101,242,0.34)" data-b="rgba(56,189,248,0.22)" data-g="rgba(88,101,242,0.42)" aria-label="Blurple"></button>
-            <button type="button" class="swatch" style="background: linear-gradient(135deg,#ec4899,#8b5cf6);" data-p="#ec4899" data-a="#a855f7" data-t="rgba(236,72,153,0.34)" data-b="rgba(168,85,247,0.22)" data-g="rgba(236,72,153,0.42)" aria-label="Nitro Pink"></button>
-            <button type="button" class="swatch" style="background: linear-gradient(135deg,#10b981,#06b6d4);" data-p="#10b981" data-a="#22d3ee" data-t="rgba(16,185,129,0.32)" data-b="rgba(34,211,238,0.22)" data-g="rgba(16,185,129,0.40)" aria-label="Cyber Emerald"></button>
-            <button type="button" class="fx-btn" id="fxToggleBtn">FX: ON</button>
+          <div class="mode-switch" role="group" aria-label="Pilih Mode Monochrome">
+            <div class="mode-thumb"></div>
+            <button type="button" class="mode-opt active" data-mode="noir">Noir</button>
+            <button type="button" class="mode-opt" data-mode="paper">Paper</button>
           </div>
         </div>
       </header>
 
-      <!-- AVATAR & CUSTOM STATUS BUBBLE -->
-      <div class="avatar-row">
-        <div class="avatar-wrap">
-          <div class="avatar-ring"></div>
-          <div class="avatar-inner">
+      <!-- AVATAR & STATUS BUBBLE -->
+      <div class="hero-row">
+        <div class="avatar-stage">
+          <div class="avatar-halo"></div>
+          <div class="avatar-cutout">
             <img
               src="foto.jpg"
               alt="Foto Rafa Alfaraby"
-              class="avatar-img"
-              onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 200%22><rect width=%22200%22 height=%22200%22 fill=%22%235865f2%22/><text x=%2250%25%22 y=%2254%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22sans-serif%22 font-weight=%22bold%22 font-size=%2272%22>RA</text></svg>'"
+              class="avatar-photo"
+              onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 200%22><rect width=%22200%22 height=%22200%22 fill=%22%2318181b%22/><text x=%2250%25%22 y=%2254%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23fafafa%22 font-family=%22sans-serif%22 font-weight=%22800%22 font-size=%2268%22>RA</text></svg>'"
             />
           </div>
-          <span class="online-dot" title="Online"></span>
+          <span class="status-indicator" title="Online"></span>
         </div>
 
-        <div class="thought-bubble">
-          💻 X TKJ I • SMK Prudent School
+        <div class="status-pill">
+          X TKJ I • SMK Prudent School
         </div>
       </div>
 
-      <!-- PROFILE BODY -->
-      <div class="content">
-        <!-- NAME & BADGES -->
-        <div class="identity-header">
-          <div class="name-line">
-            <h1 class="display-name">Rafa Alfaraby</h1>
-            <div class="badge-strip">
-              <span class="dc-badge" data-badge="Nitro Profile • Tema Kustom Aktif" title="Nitro Profile">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M12 2L3 9l9 13 9-13-9-7z" fill="#38bdf8"/><path d="M12 2l9 7-9 4-9-4 9-7z" fill="#818cf8"/></svg>
+      <!-- PROFILE CONTENT -->
+      <div class="main-body">
+        <!-- NAME & MONOCHROME BADGES -->
+        <div class="id-header">
+          <div class="title-row">
+            <h1 class="user-fullname">Rafa Alfaraby</h1>
+
+            <div class="badge-dock">
+              <span class="badge-item" data-tip="Nitro Monochrome Profile" title="Nitro Profile">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L3 9l9 13 9-13-9-7zm0 3.2L17.4 9 12 11.4 6.6 9 12 5.2z"/></svg>
               </span>
-              <span class="dc-badge" data-badge="AI-Assisted Workflow • Otomasi & Prototipe" title="AI-Assisted Workflow">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="#23a55a"><path d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></svg>
+              <span class="badge-item" data-tip="AI-Assisted Workflow • Otomasi & Utilitas Web" title="AI-Assisted Workflow">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></svg>
               </span>
-              <span class="dc-badge" data-badge="Jurusan Teknik Komputer & Jaringan (X TKJ I)" title="TKJ Student">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="#f59e0b"><path d="M12 2a4 4 0 0 1 4 4c0 1.5-.8 2.8-2 3.5V12h4a3 3 0 0 1 3 3v1.5a3.5 3.5 0 1 1-2 0V15a1 1 0 0 0-1-1H6a1 1 0 0 0-1 1v1.5a3.5 3.5 0 1 1-2 0V15a3 3 0 0 1 3-3h4V9.5A4 4 0 0 1 8 6a4 4 0 0 1 4-4z"/></svg>
+              <span class="badge-item" data-tip="Teknik Komputer & Jaringan (X TKJ I)" title="TKJ Student">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a4 4 0 0 1 4 4c0 1.5-.8 2.8-2 3.5V12h4a3 3 0 0 1 3 3v1.5a3.5 3.5 0 1 1-2 0V15a1 1 0 0 0-1-1H6a1 1 0 0 0-1 1v1.5a3.5 3.5 0 1 1-2 0V15a3 3 0 0 1 3-3h4V9.5A4 4 0 0 1 8 6a4 4 0 0 1 4-4z"/></svg>
               </span>
-              <span class="dc-badge" data-badge="Identitas ID Card Terverifikasi" title="Verified ID">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="#38bdf8"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
+              <span class="badge-item" data-tip="ID Card Digital Terverifikasi" title="Verified ID">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
               </span>
             </div>
           </div>
 
-          <div class="sub-line">
+          <div class="meta-row">
             <span>@r1wby</span>
             <span>•</span>
-            <span class="clan-tag">⚡ TKJ-1</span>
+            <span class="guild-tag">TKJ-I</span>
             <span>•</span>
             <span>Kota Tangerang</span>
           </div>
 
-          <div class="badge-toast" id="badgeToast"></div>
+          <div class="tooltip-bar" id="tooltipBar">
+            <div class="tooltip-inner" id="tooltipText"></div>
+          </div>
         </div>
 
-        <!-- DISCORD PROFILE TABS -->
-        <nav class="tab-nav" role="tablist">
-          <button type="button" class="tab-btn active" data-tab="tab-id">ID Card & Bio</button>
-          <button type="button" class="tab-btn" data-tab="tab-work">Karya (3)</button>
-          <button type="button" class="tab-btn" data-tab="tab-conn">Connections</button>
+        <!-- FLUID SLIDING TABS -->
+        <nav class="segmented-tabs" role="tablist">
+          <div class="tab-glider" id="tabGlider"></div>
+          <button type="button" class="seg-btn active" data-index="0" data-target="view-id">ID Card &amp; Bio</button>
+          <button type="button" class="seg-btn" data-index="1" data-target="view-work">Karya (3)</button>
+          <button type="button" class="seg-btn" data-index="2" data-target="view-conn">Connections</button>
         </nav>
 
-        <!-- TAB 1: ID CARD & BIO -->
-        <div class="tab-pane active" id="tab-id">
-          <section class="dc-panel">
-            <div class="panel-title">
-              <span>Data Identitas (ID Card)</span>
-              <span style="color: #4ade80; font-size: 10px;">● AKTIF</span>
+        <!-- VIEW 1: ID CARD & BIO -->
+        <section class="view-section active" id="view-id">
+          <div class="glass-box">
+            <div class="box-label">
+              <span>Identitas Kartu</span>
+              <span class="live-badge">AKTIF</span>
             </div>
 
-            <div class="id-grid">
-              <div class="id-cell full">
-                <div class="cell-head">
-                  <span class="cell-key">Nama Lengkap</span>
+            <div class="id-bento">
+              <div class="bento-tile span-2">
+                <div class="tile-meta">
+                  <span class="tile-k">Nama Lengkap</span>
                 </div>
-                <div class="cell-val">Rafa Alfaraby</div>
+                <div class="tile-v">Rafa Alfaraby</div>
               </div>
 
-              <div class="id-cell">
-                <div class="cell-head">
-                  <span class="cell-key">NISN</span>
-                  <button type="button" class="copy-btn" id="copyNisnBtn">Salin</button>
+              <div class="bento-tile">
+                <div class="tile-meta">
+                  <span class="tile-k">NISN</span>
+                  <button type="button" class="pill-copy" id="copyNisnBtn">Salin</button>
                 </div>
-                <div class="cell-val" id="nisnValue">[ISI NISN KAMU]</div>
+                <div class="tile-v" id="nisnValue">[ISI NISN KAMU]</div>
               </div>
 
-              <div class="id-cell">
-                <div class="cell-head">
-                  <span class="cell-key">Kelas</span>
+              <div class="bento-tile">
+                <div class="tile-meta">
+                  <span class="tile-k">Kelas</span>
                 </div>
-                <div class="cell-val">X TKJ I</div>
+                <div class="tile-v">X TKJ I</div>
               </div>
 
-              <div class="id-cell full">
-                <div class="cell-head">
-                  <span class="cell-key">Jabatan</span>
+              <div class="bento-tile span-2">
+                <div class="tile-meta">
+                  <span class="tile-k">Jabatan</span>
                 </div>
-                <div class="cell-val">[ISI JABATAN KAMU]</div>
+                <div class="tile-v">[ISI JABATAN KAMU]</div>
               </div>
             </div>
-          </section>
+          </div>
 
-          <section class="dc-panel">
-            <div class="panel-title">Tentang Saya</div>
-            <p class="bio-text">
+          <div class="glass-box">
+            <div class="box-label">Tentang Saya</div>
+            <p class="bio-copy">
               Pelajar Teknik Komputer dan Jaringan (X TKJ I) di SMK Prudent School Kota Tangerang yang berfokus pada administrasi terstruktur, dasar jaringan komputer, dan media visual. Terbiasa memanfaatkan <em>AI-assisted workflow</em> untuk merancang alat bantu kerja berbasis web/Python sederhana serta menyusun dokumentasi kegiatan secara rapi.
             </p>
 
-            <div class="panel-title" style="margin-top: 12px; margin-bottom: 4px;">Roles</div>
-            <div class="roles-list">
-              <span class="role-pill"><span class="role-circle" style="background:#38bdf8;"></span>Dasar Jaringan & LAN</span>
-              <span class="role-pill"><span class="role-circle" style="background:#5865f2;"></span>AI-Assisted Workflow</span>
-              <span class="role-pill"><span class="role-circle" style="background:#23a55a;"></span>Administrasi Data</span>
-              <span class="role-pill"><span class="role-circle" style="background:#f59e0b;"></span>Desain Editorial</span>
+            <div class="box-label" style="margin-top: 14px; margin-bottom: 2px;">Roles &amp; Fokus</div>
+            <div class="role-cloud">
+              <span class="mono-role"><span class="mono-dot"></span>Dasar Jaringan &amp; LAN</span>
+              <span class="mono-role"><span class="mono-dot"></span>AI-Assisted Workflow</span>
+              <span class="mono-role"><span class="mono-dot"></span>Administrasi Data</span>
+              <span class="mono-role"><span class="mono-dot"></span>Desain Editorial</span>
             </div>
-          </section>
-        </div>
+          </div>
+        </section>
 
-        <!-- TAB 2: RICH PRESENCE KARYA -->
-        <div class="tab-pane" id="tab-work">
-          <section class="dc-panel">
-            <div class="panel-title">
-              <span>Aktivitas & Dokumentasi</span>
-              <span style="font-size: 10px; color: var(--text-muted);">RICH PRESENCE</span>
+        <!-- VIEW 2: RICH PRESENCE KARYA -->
+        <section class="view-section" id="view-work">
+          <div class="glass-box">
+            <div class="box-label">
+              <span>Aktivitas &amp; Karya</span>
+              <span>RICH PRESENCE</span>
             </div>
 
-            <div class="rp-list">
-              <article class="rp-card">
-                <div class="rp-art">
-                  <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-                  <span class="rp-live"></span>
+            <div class="rp-stack">
+              <article class="rp-item">
+                <div class="rp-thumb">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                  <span class="rp-status"></span>
                 </div>
-                <div class="rp-body">
-                  <div class="rp-top">
-                    <span class="rp-title">KompreLog</span>
-                    <span class="rp-badge">AI-Assisted</span>
+                <div class="rp-content">
+                  <div class="rp-head">
+                    <span class="rp-name">KompreLog</span>
+                    <span class="rp-chip">AI-Assisted</span>
                   </div>
-                  <div class="rp-sub">Sistem Pencatat Progres Kompre</div>
-                  <p class="rp-desc">Perancangan alur dan tampilan web ringan untuk pencatatan laporan harian serta sinkronisasi tugas secara <em>real-time</em>.</p>
-                  <div class="rp-timer">● Active • GitHub Pages</div>
+                  <div class="rp-role">Sistem Pencatat Progres Kompre</div>
+                  <p class="rp-detail">Perancangan alur dan tampilan web ringan untuk pencatatan laporan harian serta sinkronisasi tugas secara real-time.</p>
                 </div>
               </article>
 
-              <article class="rp-card">
-                <div class="rp-art">
-                  <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
-                  <span class="rp-live"></span>
+              <article class="rp-item">
+                <div class="rp-thumb">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
+                  <span class="rp-status"></span>
                 </div>
-                <div class="rp-body">
-                  <div class="rp-top">
-                    <span class="rp-title">LocalDrop</span>
-                    <span class="rp-badge">AI-Assisted</span>
+                <div class="rp-content">
+                  <div class="rp-head">
+                    <span class="rp-name">LocalDrop</span>
+                    <span class="rp-chip">AI-Assisted</span>
                   </div>
-                  <div class="rp-sub">Utilitas Transfer File Jaringan Lokal</div>
-                  <p class="rp-desc">Konsep alat bantu transfer file lintas perangkat (PC Windows–iPhone) dalam satu jaringan Wi-Fi tanpa internet untuk mempercepat pengiriman dokumentasi.</p>
-                  <div class="rp-timer">● Local LAN Utility</div>
+                  <div class="rp-role">Utilitas Transfer File Jaringan Lokal</div>
+                  <p class="rp-detail">Konsep alat bantu transfer file lintas perangkat (PC Windows–iPhone) dalam satu jaringan Wi-Fi tanpa internet untuk mempercepat pengiriman dokumentasi.</p>
                 </div>
               </article>
 
-              <article class="rp-card">
-                <div class="rp-art">
-                  <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+              <article class="rp-item">
+                <div class="rp-thumb">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
                 </div>
-                <div class="rp-body">
-                  <div class="rp-top">
-                    <span class="rp-title">Administrasi & Media Visual</span>
-                    <span class="rp-badge">Dokumentasi</span>
+                <div class="rp-content">
+                  <div class="rp-head">
+                    <span class="rp-name">Administrasi &amp; Media Visual</span>
+                    <span class="rp-chip">Dokumentasi</span>
                   </div>
-                  <div class="rp-sub">Inventaris Data & Desain Editorial</div>
-                  <p class="rp-desc">Penyusunan tabel inventaris perangkat, berkas administrasi kerja, serta poster infografis dan komik edukasi orisinal (karakter Raka & Nadia).</p>
+                  <div class="rp-role">Inventaris Data &amp; Desain Editorial</div>
+                  <p class="rp-detail">Penyusunan tabel inventaris perangkat, berkas administrasi kerja, serta poster infografis dan komik edukasi orisinal (karakter Raka &amp; Nadia).</p>
                 </div>
               </article>
             </div>
-          </section>
-        </div>
+          </div>
+        </section>
 
-        <!-- TAB 3: CONNECTIONS -->
-        <div class="tab-pane" id="tab-conn">
-          <section class="dc-panel">
-            <div class="panel-title">Connected Accounts</div>
-            <a href="https://github.com/rafaalfaraby10-web" target="_blank" rel="noopener" class="conn-card">
-              <div class="conn-left">
-                <svg width="26" height="26" viewBox="0 0 24 24" fill="#ffffff"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+        <!-- VIEW 3: CONNECTIONS -->
+        <section class="view-section" id="view-conn">
+          <div class="glass-box">
+            <div class="box-label">Connected Accounts</div>
+            <a href="https://github.com/rafaalfaraby10-web" target="_blank" rel="noopener" class="conn-row">
+              <div class="conn-info">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
                 <div>
-                  <div class="conn-title">
+                  <div class="conn-user">
                     <span>rafaalfaraby10-web</span>
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="#38bdf8"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
                   </div>
-                  <div class="conn-meta">GitHub • Klik untuk membuka profil</div>
+                  <div class="conn-sub">GitHub • Buka profil repository</div>
                 </div>
               </div>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#b5bac1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+              <svg class="arrow-ext" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
             </a>
-          </section>
+          </div>
 
-          <button type="button" class="share-btn" id="shareProfileBtn">
-            Salin Link Portofolio Ini
+          <button type="button" class="cta-share" id="shareProfileBtn">
+            Salin Link Portofolio
           </button>
-        </div>
+        </section>
 
-        <div class="footer-note">
+        <footer class="card-footer">
           SMK Prudent School Kota Tangerang • X TKJ I
-        </div>
+        </footer>
       </div>
     </main>
   </div>
 
   <script>
     (function () {
-      // Tab Switcher
-      const tabBtns = document.querySelectorAll(".tab-btn");
-      const tabPanes = document.querySelectorAll(".tab-pane");
-      tabBtns.forEach(function (btn) {
+      // Smooth Sliding Tabs
+      const tabGlider = document.getElementById("tabGlider");
+      const segBtns = document.querySelectorAll(".seg-btn");
+      const views = document.querySelectorAll(".view-section");
+
+      segBtns.forEach(function (btn) {
         btn.addEventListener("click", function () {
-          tabBtns.forEach(function (b) { b.classList.remove("active"); });
-          tabPanes.forEach(function (p) { p.classList.remove("active"); });
+          const idx = Number(btn.getAttribute("data-index"));
+          const targetId = btn.getAttribute("data-target");
+
+          if (tabGlider) {
+            tabGlider.style.transform = "translateX(" + (idx * 100) + "%)";
+          }
+
+          segBtns.forEach(function (b) { b.classList.remove("active"); });
           btn.classList.add("active");
-          const target = document.getElementById(btn.getAttribute("data-tab"));
-          if (target) target.classList.add("active");
+
+          views.forEach(function (v) { v.classList.remove("active"); });
+          const nextView = document.getElementById(targetId);
+          if (nextView) {
+            // Re-trigger smooth entrance animation
+            nextView.classList.remove("active");
+            void nextView.offsetWidth;
+            nextView.classList.add("active");
+          }
         });
       });
 
-      // Nitro Theme Color Switcher
-      document.querySelectorAll(".swatch").forEach(function (sw) {
-        sw.addEventListener("click", function () {
-          const root = document.documentElement;
-          root.style.setProperty("--nitro-primary", sw.getAttribute("data-p"));
-          root.style.setProperty("--nitro-accent", sw.getAttribute("data-a"));
-          root.style.setProperty("--nitro-tint-top", sw.getAttribute("data-t"));
-          root.style.setProperty("--nitro-tint-bottom", sw.getAttribute("data-b"));
-          root.style.setProperty("--nitro-glow", sw.getAttribute("data-g"));
+      // Noir / Paper B&W Switcher
+      const modeOpts = document.querySelectorAll(".mode-opt");
+      modeOpts.forEach(function (opt) {
+        opt.addEventListener("click", function () {
+          const mode = opt.getAttribute("data-mode");
+          document.documentElement.setAttribute("data-theme", mode);
+          modeOpts.forEach(function (o) { o.classList.remove("active"); });
+          opt.classList.add("active");
         });
       });
 
-      // Profile Effect Toggle
-      const fxBtn = document.getElementById("fxToggleBtn");
-      const profileFx = document.getElementById("profileFx");
-      if (fxBtn && profileFx) {
-        fxBtn.addEventListener("click", function () {
-          const isOff = profileFx.classList.toggle("off");
-          fxBtn.textContent = isOff ? "FX: OFF" : "FX: ON";
-        });
-      }
+      // Smooth Badge Tooltip
+      const tooltipBar = document.getElementById("tooltipBar");
+      const tooltipText = document.getElementById("tooltipText");
+      let tipTimeout = null;
 
-      // Badge Tooltip on Tap
-      const badgeToast = document.getElementById("badgeToast");
-      let badgeTimer = null;
-      document.querySelectorAll(".dc-badge").forEach(function (badge) {
+      document.querySelectorAll(".badge-item").forEach(function (badge) {
         badge.addEventListener("click", function () {
-          if (!badgeToast) return;
-          badgeToast.textContent = badge.getAttribute("data-badge");
-          badgeToast.classList.add("show");
-          clearTimeout(badgeTimer);
-          badgeTimer = setTimeout(function () {
-            badgeToast.classList.remove("show");
+          if (!tooltipBar || !tooltipText) return;
+          tooltipText.textContent = badge.getAttribute("data-tip");
+          tooltipBar.classList.add("visible");
+          clearTimeout(tipTimeout);
+          tipTimeout = setTimeout(function () {
+            tooltipBar.classList.remove("visible");
           }, 2600);
         });
       });
@@ -1025,15 +1187,15 @@
         });
       }
 
-      // Share / Copy Page URL
+      // Copy Portfolio URL
       const shareBtn = document.getElementById("shareProfileBtn");
       if (shareBtn) {
         shareBtn.addEventListener("click", async function () {
           const url = window.location.href;
           try {
             await navigator.clipboard.writeText(url);
-            shareBtn.textContent = "Link Portofolio Tersalin!";
-            setTimeout(function () { shareBtn.textContent = "Salin Link Portofolio Ini"; }, 2000);
+            shareBtn.textContent = "Link Portofolio Tersalin";
+            setTimeout(function () { shareBtn.textContent = "Salin Link Portofolio"; }, 2000);
           } catch (e) {
             shareBtn.textContent = url;
           }
