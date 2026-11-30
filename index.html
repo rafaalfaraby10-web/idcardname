@@ -3,594 +3,762 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ID Card & Portofolio — Rafa Alfaraby</title>
+  <title>Rafa Alfaraby (@r1wby) — ID Card & Portofolio</title>
   <style>
     :root {
-      --bg-base: #e8eef5;
-      --glass: rgba(255, 255, 255, 0.76);
-      --glass-inner: rgba(255, 255, 255, 0.65);
-      --border: rgba(255, 255, 255, 0.9);
-      --text: #0f172a;
-      --muted: #475569;
-      --accent: #0284c7;
-      --accent-2: #2563eb;
-      --cyan: #38bdf8;
+      /* Default Nitro Theme: Blurple x Cyber Cyan */
+      --nitro-primary: #5865f2;
+      --nitro-accent: #38bdf8;
+      --nitro-glow: rgba(88, 101, 242, 0.38);
+      --card-bg: #111214;
+      --surface-1: #1e1f22;
+      --surface-2: #2b2d31;
+      --surface-hover: #313338;
+      --text-main: #f2f3f5;
+      --text-sub: #b5bac1;
+      --text-muted: #949ba4;
+      --online: #23a55a;
+      --border-subtle: rgba(255, 255, 255, 0.08);
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+      font-family: "gg sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
 
     body {
-      background-color: var(--bg-base);
-      color: var(--text);
       min-height: 100vh;
-      padding: 20px 15px 44px;
+      background-color: #0b0c0e;
+      background-image:
+        radial-gradient(circle at 20% 15%, rgba(88, 101, 242, 0.22), transparent 45%),
+        radial-gradient(circle at 80% 85%, rgba(56, 189, 248, 0.16), transparent 48%);
+      color: var(--text-main);
+      padding: 18px 14px 44px;
       display: flex;
       justify-content: center;
-      position: relative;
-      overflow-x: hidden;
+      align-items: flex-start;
     }
 
-    /* Animated Aurora + Subtle TKJ Tech Grid Background */
-    .bg-canvas {
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      background:
-        radial-gradient(circle at 15% 12%, rgba(56, 189, 248, 0.34), transparent 45%),
-        radial-gradient(circle at 85% 22%, rgba(99, 102, 241, 0.24), transparent 48%),
-        radial-gradient(circle at 50% 88%, rgba(14, 165, 233, 0.24), transparent 52%),
-        linear-gradient(160deg, #dbeafe 0%, #eef2f6 50%, #e2e8f0 100%);
-    }
-
-    .bg-grid {
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      background-image:
-        linear-gradient(to right, rgba(15, 23, 42, 0.04) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
-      background-size: 26px 26px;
-      mask-image: radial-gradient(circle at center, black 55%, transparent 100%);
-      -webkit-mask-image: radial-gradient(circle at center, black 55%, transparent 100%);
-    }
-
-    .container {
+    /* Outer Nitro Gradient Frame */
+    .nitro-frame {
       width: 100%;
       max-width: 440px;
-      display: flex;
-      flex-direction: column;
-      gap: 15px;
-    }
-
-    /* Entrance Animation */
-    .reveal {
-      opacity: 0;
-      transform: translateY(14px);
-      animation: fadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-    .delay-1 { animation-delay: 0.08s; }
-    .delay-2 { animation-delay: 0.16s; }
-    .delay-3 { animation-delay: 0.24s; }
-
-    @keyframes fadeUp {
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    /* HERO ID CARD (Premium Dark-Navy Metallic Glass) */
-    .id-card {
-      position: relative;
+      padding: 3px;
       border-radius: 26px;
-      padding: 20px;
-      color: #f8fafc;
-      background: linear-gradient(140deg, #0f172a 0%, #1e293b 52%, #0c4a6e 100%);
-      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: linear-gradient(155deg, var(--nitro-primary), var(--nitro-accent), var(--nitro-primary));
+      background-size: 200% 200%;
+      animation: gradientShift 7s ease infinite;
       box-shadow:
-        0 18px 40px rgba(15, 23, 42, 0.22),
-        inset 0 1px 0 rgba(255, 255, 255, 0.28);
+        0 20px 50px rgba(0, 0, 0, 0.65),
+        0 0 32px var(--nitro-glow);
+    }
+
+    @keyframes gradientShift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    .profile-shell {
+      background: linear-gradient(180deg, rgba(24, 25, 28, 0.96) 0%, #111214 38%, #111214 100%);
+      border-radius: 23px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Subtle Nitro Tint Overlay */
+    .nitro-tint {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 0%, var(--nitro-glow), transparent 62%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Animated Profile Banner */
+    .banner {
+      position: relative;
+      height: 126px;
+      background: linear-gradient(125deg, #1e1b4b 0%, var(--nitro-primary) 52%, var(--nitro-accent) 100%);
       overflow: hidden;
     }
 
-    /* Subtle circuit pattern inside ID card */
-    .id-card::before {
+    .banner::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background-image:
+        radial-gradient(rgba(255, 255, 255, 0.28) 1.5px, transparent 1.5px),
+        radial-gradient(rgba(255, 255, 255, 0.16) 1px, transparent 1px);
+      background-size: 28px 28px, 18px 18px;
+      background-position: 0 0, 12px 14px;
+      animation: bannerDrift 18s linear infinite;
+      opacity: 0.65;
+    }
+
+    .banner::after {
       content: "";
       position: absolute;
       inset: 0;
-      background-image:
-        radial-gradient(rgba(56, 189, 248, 0.18) 1px, transparent 1px);
-      background-size: 16px 16px;
-      opacity: 0.55;
-      pointer-events: none;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.08) 0%, rgba(17, 18, 20, 0.55) 100%);
     }
 
-    /* Holographic specular sweep */
-    .id-card::after {
-      content: "";
+    @keyframes bannerDrift {
+      from { transform: translate(0, 0); }
+      to { transform: translate(28px, 28px); }
+    }
+
+    /* Theme Switcher & Nitro Pill on Banner */
+    .banner-controls {
       position: absolute;
-      top: -50%;
-      left: -120%;
-      width: 70%;
-      height: 200%;
-      background: linear-gradient(
-        115deg,
-        transparent 20%,
-        rgba(255, 255, 255, 0.11) 50%,
-        transparent 80%
-      );
-      transform: rotate(18deg);
-      animation: shimmer 6.5s ease-in-out infinite;
-      pointer-events: none;
-    }
-
-    @keyframes shimmer {
-      0%, 55% { left: -120%; }
-      100% { left: 160%; }
-    }
-
-    .lanyard-slot {
-      width: 48px;
-      height: 6px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.22);
-      margin: -4px auto 14px;
-      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35);
-    }
-
-    .id-top {
-      position: relative;
-      z-index: 1;
+      top: 12px;
+      right: 12px;
+      left: 12px;
+      z-index: 2;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding-bottom: 12px;
-      margin-bottom: 16px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
     }
 
-    .school-info {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .school-name {
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--cyan);
-    }
-
-    .school-city {
-      font-size: 10.5px;
-      color: #94a3b8;
-      margin-top: 1px;
-    }
-
-    .live-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+    .school-pill {
+      background: rgba(17, 18, 20, 0.68);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #ffffff;
       font-size: 10.5px;
       font-weight: 700;
-      padding: 4px 10px;
+      letter-spacing: 0.04em;
+      padding: 5px 10px;
       border-radius: 999px;
-      background: rgba(56, 189, 248, 0.16);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      color: #e0f2fe;
+      text-transform: uppercase;
     }
 
-    .pulse-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: #38bdf8;
-      box-shadow: 0 0 8px #38bdf8;
-      animation: pulse 2s infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.45; transform: scale(0.8); }
-    }
-
-    .profile-row {
-      position: relative;
-      z-index: 1;
+    .theme-dots {
       display: flex;
       align-items: center;
-      gap: 15px;
-      margin-bottom: 16px;
+      gap: 6px;
+      background: rgba(17, 18, 20, 0.68);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 4px 8px;
+      border-radius: 999px;
     }
 
-    .avatar-wrap {
-      padding: 3px;
-      border-radius: 21px;
-      background: linear-gradient(135deg, #38bdf8, #818cf8);
+    .theme-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      cursor: pointer;
+      transition: transform 0.15s;
+    }
+
+    .theme-dot:active {
+      transform: scale(0.88);
+    }
+
+    /* Avatar + Avatar Decoration + Status Bubble */
+    .avatar-header {
+      position: relative;
+      z-index: 2;
+      padding: 0 18px;
+      margin-top: -46px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .avatar-box {
+      position: relative;
+      width: 92px;
+      height: 92px;
       flex-shrink: 0;
-      box-shadow: 0 8px 20px rgba(2, 132, 199, 0.35);
     }
 
-    .avatar {
-      display: block;
-      width: 84px;
-      height: 84px;
-      border-radius: 18px;
+    /* Animated Nitro Avatar Decoration Ring */
+    .avatar-deco {
+      position: absolute;
+      inset: -5px;
+      border-radius: 50%;
+      background: conic-gradient(
+        from 0deg,
+        var(--nitro-accent),
+        var(--nitro-primary),
+        #ffffff,
+        var(--nitro-accent)
+      );
+      animation: spinDeco 5s linear infinite;
+      z-index: 1;
+      opacity: 0.92;
+    }
+
+    @keyframes spinDeco {
+      to { transform: rotate(360deg); }
+    }
+
+    .avatar-cutout {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      padding: 5px;
+      background: var(--card-bg);
+    }
+
+    .avatar-img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
       object-fit: cover;
-      background: #1e293b;
+      display: block;
+      background: var(--surface-2);
     }
 
-    .identity h1 {
-      font-size: 20px;
+    .status-dot {
+      position: absolute;
+      bottom: 3px;
+      right: 3px;
+      z-index: 3;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--online);
+      border: 4px solid var(--card-bg);
+    }
+
+    /* Custom Status Thought Bubble */
+    .status-bubble {
+      position: relative;
+      background: var(--surface-1);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 8px 12px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-main);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+      margin-bottom: 6px;
+      max-width: 230px;
+    }
+
+    .status-bubble::before {
+      content: "";
+      position: absolute;
+      left: -6px;
+      bottom: 10px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--surface-1);
+      border-left: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    /* Main Content Body */
+    .body-wrap {
+      position: relative;
+      z-index: 1;
+      padding: 12px 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* Identity & Badges Header */
+    .name-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .display-name {
+      font-size: 21px;
       font-weight: 800;
       letter-spacing: -0.01em;
-      line-height: 1.2;
       color: #ffffff;
     }
 
-    .identity .role-badge {
-      display: inline-block;
-      margin-top: 6px;
-      font-size: 12px;
-      font-weight: 600;
-      color: #bae6fd;
-      background: rgba(255, 255, 255, 0.1);
-      padding: 4px 10px;
-      border-radius: 9px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
+    .badges-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--surface-1);
+      border: 1px solid var(--border-subtle);
+      padding: 5px 9px;
+      border-radius: 10px;
     }
 
-    .id-fields {
-      position: relative;
-      z-index: 1;
+    .badge-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 17px;
+      height: 17px;
+    }
+
+    .handle-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 3px;
+      font-size: 13px;
+      color: var(--text-sub);
+      font-weight: 500;
+    }
+
+    .tag-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: rgba(88, 101, 242, 0.2);
+      color: #c7d2fe;
+      border: 1px solid rgba(88, 101, 242, 0.35);
+    }
+
+    /* Discord Section Box */
+    .dc-box {
+      background: rgba(30, 31, 34, 0.88);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 13px 14px;
+    }
+
+    .dc-label {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-sub);
+      margin-bottom: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* ID Card Grid inside Discord Box */
+    .id-grid {
       display: grid;
       grid-template-columns: 1.15fr 0.85fr;
-      gap: 9px;
+      gap: 8px;
     }
 
-    .id-tile {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.13);
-      border-radius: 14px;
-      padding: 10px 12px;
-      backdrop-filter: blur(8px);
+    .id-cell {
+      background: var(--surface-2);
+      border-radius: 11px;
+      padding: 9px 11px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
     }
 
-    .id-tile.full {
+    .id-cell.full {
       grid-column: span 2;
     }
 
-    .tile-head {
+    .cell-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
       margin-bottom: 3px;
     }
 
-    .tile-label {
-      font-size: 9.5px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.07em;
-      color: #94a3b8;
-    }
-
-    .copy-btn {
-      border: none;
-      background: rgba(56, 189, 248, 0.2);
-      color: #bae6fd;
+    .cell-key {
       font-size: 10px;
       font-weight: 700;
-      padding: 2px 7px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .cell-val {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .copy-mini {
+      background: var(--nitro-primary);
+      color: #ffffff;
+      border: none;
       border-radius: 6px;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 8px;
       cursor: pointer;
     }
 
-    .copy-btn:active {
-      transform: scale(0.95);
+    .copy-mini:active {
+      opacity: 0.8;
     }
 
-    .tile-val {
-      font-size: 13.5px;
-      font-weight: 700;
-      color: #f8fafc;
-      letter-spacing: 0.01em;
+    /* About Me Text */
+    .about-text {
+      font-size: 13px;
+      line-height: 1.55;
+      color: #dbdee1;
     }
 
-    /* FROSTED LIQUID GLASS CARDS */
-    .glass-card {
-      background: var(--glass);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 18px;
-      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
-    }
-
-    .sec-header {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      margin-bottom: 11px;
-    }
-
-    .sec-icon {
-      width: 28px;
-      height: 28px;
-      border-radius: 9px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: linear-gradient(135deg, #0284c7, #2563eb);
-      color: #ffffff;
-      flex-shrink: 0;
-    }
-
-    .sec-header h2 {
-      font-size: 13.5px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--text);
-    }
-
-    p {
-      font-size: 13.5px;
-      line-height: 1.58;
-      color: #334155;
-    }
-
-    /* Skill Chips Strip */
-    .chips {
+    .roles-wrap {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
-      margin-top: 12px;
+      margin-top: 10px;
     }
 
-    .chip {
+    .dc-role {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface-2);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 7px;
+      padding: 4px 9px;
       font-size: 11.5px;
       font-weight: 600;
-      color: #0369a1;
-      background: rgba(2, 132, 199, 0.1);
-      border: 1px solid rgba(2, 132, 199, 0.2);
-      padding: 5px 10px;
-      border-radius: 999px;
+      color: var(--text-main);
     }
 
-    /* Project Items */
-    .work-list {
+    .role-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+    }
+
+    /* Rich Presence Activity Cards */
+    .activity-list {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
     }
 
-    .work-item {
-      background: var(--glass-inner);
-      border: 1px solid rgba(255, 255, 255, 0.92);
-      border-radius: 16px;
-      padding: 13px 14px;
-      transition: transform 0.18s ease, box-shadow 0.18s ease;
-    }
-
-    .work-item:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(2, 132, 199, 0.09);
-    }
-
-    .work-top {
+    .activity-card {
+      background: var(--surface-2);
+      border-radius: 12px;
+      padding: 11px 12px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
       display: flex;
-      justify-content: space-between;
+      gap: 11px;
       align-items: flex-start;
-      gap: 8px;
-      margin-bottom: 4px;
     }
 
-    .work-title {
-      font-size: 14.5px;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .work-tag {
-      font-size: 10px;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 7px;
-      background: rgba(37, 99, 235, 0.1);
-      color: #1d4ed8;
-      white-space: nowrap;
-    }
-
-    .work-tag.visual {
-      background: rgba(14, 165, 233, 0.12);
-      color: #0369a1;
-    }
-
-    .work-sub {
-      font-size: 11.5px;
-      font-weight: 600;
-      color: var(--accent);
-      margin-bottom: 5px;
-    }
-
-    /* Action Button */
-    .btn-github {
+    .act-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--nitro-primary), var(--nitro-accent));
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 9px;
-      text-decoration: none;
-      background: linear-gradient(135deg, #0f172a, #1e293b);
       color: #ffffff;
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .act-subbadge {
+      position: absolute;
+      bottom: -3px;
+      right: -3px;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: var(--online);
+      border: 2.5px solid var(--surface-2);
+    }
+
+    .act-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .act-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 2px;
+    }
+
+    .act-title {
       font-size: 13.5px;
       font-weight: 700;
-      padding: 14px;
-      border-radius: 16px;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.16);
-      transition: transform 0.15s ease, opacity 0.15s ease;
+      color: #ffffff;
     }
 
-    .btn-github:active {
-      transform: scale(0.98);
-      opacity: 0.9;
+    .act-tag {
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: rgba(56, 189, 248, 0.16);
+      color: #7dd3fc;
+      white-space: nowrap;
     }
 
-    footer {
-      text-align: center;
+    .act-subtitle {
       font-size: 11.5px;
-      font-weight: 500;
-      color: var(--muted);
-      margin-top: 2px;
+      font-weight: 600;
+      color: var(--text-sub);
+      margin-bottom: 4px;
+    }
+
+    .act-desc {
+      font-size: 12px;
+      line-height: 1.48;
+      color: var(--text-muted);
+    }
+
+    /* Discord Connection Row (GitHub) */
+    .conn-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-decoration: none;
+      background: var(--surface-2);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 11px 13px;
+      color: #ffffff;
+      transition: background 0.15s, transform 0.15s;
+    }
+
+    .conn-link:hover {
+      background: var(--surface-hover);
+    }
+
+    .conn-link:active {
+      transform: scale(0.99);
+    }
+
+    .conn-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .conn-name {
+      font-size: 13.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .conn-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 11px;
+      color: var(--text-muted);
+      padding-top: 2px;
     }
   </style>
 </head>
 <body>
-  <div class="bg-canvas"></div>
-  <div class="bg-grid"></div>
+  <div class="nitro-frame" id="nitroFrame">
+    <main class="profile-shell">
+      <div class="nitro-tint"></div>
 
-  <main class="container">
-    <!-- KARTU IDENTITAS UTAMA -->
-    <section class="id-card reveal">
-      <div class="lanyard-slot"></div>
-
-      <div class="id-top">
-        <div class="school-info">
-          <span class="school-name">SMK Prudent School</span>
-          <span class="school-city">Kota Tangerang • Teknik Komputer & Jaringan</span>
-        </div>
-        <span class="live-pill">
-          <span class="pulse-dot"></span>
-          ID DIGITAL
-        </span>
-      </div>
-
-      <div class="profile-row">
-        <div class="avatar-wrap">
-          <img
-            src="foto.jpg"
-            alt="Foto Rafa Alfaraby"
-            class="avatar"
-            onerror="this.src='https://ui-avatars.com/api/?name=Rafa+Alfaraby&background=0284c7&color=fff&size=240&bold=true'"
-          />
-        </div>
-        <div class="identity">
-          <h1>Rafa Alfaraby</h1>
-          <span class="role-badge">[ISI JABATAN KAMU]</span>
-        </div>
-      </div>
-
-      <div class="id-fields">
-        <div class="id-tile">
-          <div class="tile-head">
-            <span class="tile-label">NISN</span>
-            <button type="button" class="copy-btn" id="copyNisnBtn">Salin</button>
+      <!-- BANNER PROFIL -->
+      <header class="banner">
+        <div class="banner-controls">
+          <span class="school-pill">SMK Prudent School</span>
+          <div class="theme-dots" title="Ganti Warna Tema Nitro">
+            <button type="button" class="theme-dot" style="background: linear-gradient(135deg,#5865f2,#38bdf8);" data-p="#5865f2" data-a="#38bdf8" data-g="rgba(88,101,242,0.38)" aria-label="Tema Blurple"></button>
+            <button type="button" class="theme-dot" style="background: linear-gradient(135deg,#ec4899,#8b5cf6);" data-p="#ec4899" data-a="#a855f7" data-g="rgba(236,72,153,0.36)" aria-label="Tema Nitro Pink"></button>
+            <button type="button" class="theme-dot" style="background: linear-gradient(135deg,#10b981,#06b6d4);" data-p="#10b981" data-a="#22d3ee" data-g="rgba(16,185,129,0.36)" aria-label="Tema Cyber Emerald"></button>
           </div>
-          <div class="tile-val" id="nisnValue">[ISI NISN KAMU]</div>
+        </div>
+      </header>
+
+      <!-- AVATAR & STATUS BUBBLE -->
+      <div class="avatar-header">
+        <div class="avatar-box">
+          <div class="avatar-deco"></div>
+          <div class="avatar-cutout">
+            <img
+              src="foto.jpg"
+              alt="Foto Rafa Alfaraby"
+              class="avatar-img"
+              onerror="this.src='https://ui-avatars.com/api/?name=Rafa+Alfaraby&background=5865f2&color=fff&size=240&bold=true'"
+            />
+          </div>
+          <span class="status-dot" title="Online"></span>
         </div>
 
-        <div class="id-tile">
-          <div class="tile-head">
-            <span class="tile-label">Kelas</span>
-          </div>
-          <div class="tile-val">X TKJ I</div>
-        </div>
-
-        <div class="id-tile full">
-          <div class="tile-head">
-            <span class="tile-label">Jabatan / Divisi Kompre</span>
-          </div>
-          <div class="tile-val">[ISI JABATAN KAMU]</div>
+        <div class="status-bubble">
+          💻 X TKJ I • Kota Tangerang
         </div>
       </div>
-    </section>
 
-    <!-- PROFIL SINGKAT -->
-    <section class="glass-card reveal delay-1">
-      <div class="sec-header">
-        <div class="sec-icon">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-        </div>
-        <h2>Profil Singkat</h2>
-      </div>
-      <p>
-        Pelajar Teknik Komputer dan Jaringan (X TKJ I) di SMK Prudent School Kota Tangerang yang berfokus pada administrasi terstruktur, dasar jaringan komputer, dan media visual. Terbiasa memanfaatkan <em>AI-assisted workflow</em> untuk merancang alat bantu kerja berbasis web/Python sederhana serta menyusun dokumentasi kegiatan secara rapi.
-      </p>
-      <div class="chips">
-        <span class="chip">Dasar Jaringan & LAN</span>
-        <span class="chip">Administrasi Data</span>
-        <span class="chip">AI-Assisted Workflow</span>
-        <span class="chip">Desain Editorial</span>
-      </div>
-    </section>
-
-    <!-- KARYA & DOKUMENTASI -->
-    <section class="glass-card reveal delay-2">
-      <div class="sec-header">
-        <div class="sec-icon">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-        </div>
-        <h2>Karya & Dokumentasi</h2>
-      </div>
-
-      <div class="work-list">
-        <div class="work-item">
-          <div class="work-top">
-            <div class="work-title">KompreLog</div>
-            <span class="work-tag">AI-Assisted</span>
+      <!-- ISI PROFIL -->
+      <div class="body-wrap">
+        <!-- NAMA & NITRO BADGES -->
+        <div>
+          <div class="name-row">
+            <h1 class="display-name">Rafa Alfaraby</h1>
+            <div class="badges-pill" title="Profile Badges">
+              <!-- Nitro Diamond Badge -->
+              <span class="badge-icon" title="Nitro Profile">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 2L3 9l9 13 9-13-9-7z" fill="#38bdf8"/><path d="M12 2l9 7-9 4-9-4 9-7z" fill="#818cf8"/></svg>
+              </span>
+              <!-- Active Builder / AI Workflow Badge -->
+              <span class="badge-icon" title="AI-Assisted Workflow">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="#23a55a"><path d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></svg>
+              </span>
+              <!-- Network / TKJ Badge -->
+              <span class="badge-icon" title="Teknik Komputer & Jaringan">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="#f59e0b"><path d="M12 2a4 4 0 0 1 4 4c0 1.5-.8 2.8-2 3.5V12h4a3 3 0 0 1 3 3v1.5a3.5 3.5 0 1 1-2 0V15a1 1 0 0 0-1-1H6a1 1 0 0 0-1 1v1.5a3.5 3.5 0 1 1-2 0V15a3 3 0 0 1 3-3h4V9.5A4 4 0 0 1 8 6a4 4 0 0 1 4-4z"/></svg>
+              </span>
+            </div>
           </div>
-          <div class="work-sub">Sistem Pencatat Progres Kompre</div>
-          <p>Perancangan alur dan tampilan web ringan untuk pencatatan laporan harian serta sinkronisasi tugas secara <em>real-time</em>.</p>
+          <div class="handle-row">
+            <span>@r1wby</span>
+            <span>•</span>
+            <span class="tag-pill">X TKJ I</span>
+          </div>
         </div>
 
-        <div class="work-item">
-          <div class="work-top">
-            <div class="work-title">LocalDrop</div>
-            <span class="work-tag">AI-Assisted</span>
+        <!-- DATA ID CARD UTAMA -->
+        <section class="dc-box">
+          <div class="dc-label">
+            <span>Identitas Kartu (ID Card)</span>
+            <span style="color: #38bdf8; font-size: 10px;">VERIFIED</span>
           </div>
-          <div class="work-sub">Utilitas Transfer File Jaringan Lokal</div>
-          <p>Konsep alat bantu transfer file lintas perangkat (PC Windows–iPhone) dalam satu jaringan Wi-Fi tanpa internet untuk mempercepat pengiriman dokumentasi.</p>
-        </div>
+          <div class="id-grid">
+            <div class="id-cell">
+              <div class="cell-top">
+                <span class="cell-key">NISN</span>
+                <button type="button" class="copy-mini" id="copyNisnBtn">Salin</button>
+              </div>
+              <div class="cell-val" id="nisnValue">[ISI NISN KAMU]</div>
+            </div>
 
-        <div class="work-item">
-          <div class="work-top">
-            <div class="work-title">Administrasi & Media Visual</div>
-            <span class="work-tag visual">Dokumentasi</span>
+            <div class="id-cell">
+              <div class="cell-top">
+                <span class="cell-key">Kelas</span>
+              </div>
+              <div class="cell-val">X TKJ I</div>
+            </div>
+
+            <div class="id-cell full">
+              <div class="cell-top">
+                <span class="cell-key">Jabatan</span>
+              </div>
+              <div class="cell-val">[ISI JABATAN KAMU]</div>
+            </div>
           </div>
-          <div class="work-sub">Inventaris Data & Desain Editorial</div>
-          <p>Penyusunan tabel inventaris perangkat, berkas administrasi kerja, serta poster infografis dan komik edukasi orisinal (karakter Raka & Nadia).</p>
+        </section>
+
+        <!-- TENTANG SAYA & ROLES -->
+        <section class="dc-box">
+          <div class="dc-label">Tentang Saya</div>
+          <p class="about-text">
+            Pelajar Teknik Komputer dan Jaringan (X TKJ I) di SMK Prudent School Kota Tangerang yang berfokus pada administrasi terstruktur, dasar jaringan komputer, dan media visual. Terbiasa memanfaatkan <em>AI-assisted workflow</em> untuk merancang alat bantu kerja berbasis web/Python sederhana serta menyusun dokumentasi kegiatan secara rapi.
+          </p>
+
+          <div class="dc-label" style="margin-top: 12px; margin-bottom: 6px;">Roles & Fokus</div>
+          <div class="roles-wrap">
+            <span class="dc-role"><span class="role-dot" style="background:#38bdf8;"></span>Dasar Jaringan & LAN</span>
+            <span class="dc-role"><span class="role-dot" style="background:#5865f2;"></span>AI-Assisted Workflow</span>
+            <span class="dc-role"><span class="role-dot" style="background:#23a55a;"></span>Administrasi Data</span>
+            <span class="dc-role"><span class="role-dot" style="background:#f59e0b;"></span>Desain Editorial</span>
+          </div>
+        </section>
+
+        <!-- AKTIVITAS & KARYA -->
+        <section class="dc-box">
+          <div class="dc-label">Aktivitas & Dokumentasi Karya</div>
+          <div class="activity-list">
+            <div class="activity-card">
+              <div class="act-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                <span class="act-subbadge"></span>
+              </div>
+              <div class="act-info">
+                <div class="act-head">
+                  <span class="act-title">KompreLog</span>
+                  <span class="act-tag">AI-Assisted</span>
+                </div>
+                <div class="act-subtitle">Sistem Pencatat Progres Kompre</div>
+                <p class="act-desc">Perancangan alur dan tampilan web ringan untuk pencatatan laporan harian serta sinkronisasi tugas secara <em>real-time</em>.</p>
+              </div>
+            </div>
+
+            <div class="activity-card">
+              <div class="act-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
+                <span class="act-subbadge"></span>
+              </div>
+              <div class="act-info">
+                <div class="act-head">
+                  <span class="act-title">LocalDrop</span>
+                  <span class="act-tag">AI-Assisted</span>
+                </div>
+                <div class="act-subtitle">Utilitas Transfer File Jaringan Lokal</div>
+                <p class="act-desc">Konsep alat bantu transfer file lintas perangkat (PC Windows–iPhone) dalam satu jaringan Wi-Fi tanpa internet untuk mempercepat pengiriman dokumentasi.</p>
+              </div>
+            </div>
+
+            <div class="activity-card">
+              <div class="act-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+              </div>
+              <div class="act-info">
+                <div class="act-head">
+                  <span class="act-title">Administrasi & Media Visual</span>
+                  <span class="act-tag">Dokumentasi</span>
+                </div>
+                <div class="act-subtitle">Inventaris Data & Desain Editorial</div>
+                <p class="act-desc">Penyusunan tabel inventaris perangkat, berkas administrasi kerja, serta poster infografis dan komik edukasi orisinal (karakter Raka & Nadia).</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- CONNECTIONS (GITHUB) -->
+        <section class="dc-box">
+          <div class="dc-label">Connections</div>
+          <a href="https://github.com/rafaalfaraby10-web" target="_blank" rel="noopener" class="conn-link">
+            <div class="conn-left">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="#ffffff"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+              <div>
+                <div class="conn-name">
+                  <span>rafaalfaraby10-web</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="#38bdf8"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                </div>
+                <div class="conn-sub">GitHub Repository</div>
+              </div>
+            </div>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#b5bac1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+          </a>
+        </section>
+
+        <div class="footer-note">
+          SMK Prudent School Kota Tangerang • X TKJ I
         </div>
       </div>
-    </section>
-
-    <!-- TOMBOL GITHUB -->
-    <a href="https://github.com/rafaalfaraby10-web" target="_blank" rel="noopener" class="btn-github reveal delay-3">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-      <span>GitHub (@rafaalfaraby10-web)</span>
-    </a>
-
-    <footer class="reveal delay-3">
-      Rafa Alfaraby • X TKJ I • SMK Prudent School Kota Tangerang
-    </footer>
-  </main>
+    </main>
+  </div>
 
   <script>
     (function () {
+      // Tombol Salin NISN
       const copyBtn = document.getElementById("copyNisnBtn");
       const nisnVal = document.getElementById("nisnValue");
       if (copyBtn && nisnVal) {
         copyBtn.addEventListener("click", async function () {
-          const text = nisnVal.textContent.trim();
           try {
-            await navigator.clipboard.writeText(text);
+            await navigator.clipboard.writeText(nisnVal.textContent.trim());
             copyBtn.textContent = "Tersalin";
             setTimeout(() => { copyBtn.textContent = "Salin"; }, 1800);
           } catch (e) {
@@ -599,6 +767,16 @@
           }
         });
       }
+
+      // Switcher Warna Nitro Theme
+      document.querySelectorAll(".theme-dot").forEach(function (dot) {
+        dot.addEventListener("click", function () {
+          const root = document.documentElement;
+          root.style.setProperty("--nitro-primary", dot.dataset.p);
+          root.style.setProperty("--nitro-accent", dot.dataset.a);
+          root.style.setProperty("--nitro-glow", dot.dataset.g);
+        });
+      });
     })();
   </script>
 </body>
