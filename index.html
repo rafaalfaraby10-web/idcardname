@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ID Card Digital — Rafa Alfaraby</title>
+  <style>
+    :root {
+      --bg: #eef2f6;
+      --glass: rgba(255, 255, 255, 0.72);
+      --border: rgba(255, 255, 255, 0.85);
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0284c7;
+      --badge-bg: rgba(2, 132, 199, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top left, #dbeafe, #eef2f6 50%, #e2e8f0);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 20px 16px 40px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+    }
+
+    /* ID Card Header */
+    .id-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+    }
+
+    .school-tag {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .status-pill {
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--badge-bg);
+      color: var(--accent);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .profile-main {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .avatar {
+      width: 88px;
+      height: 88px;
+      border-radius: 18px;
+      object-fit: cover;
+      border: 2px solid #ffffff;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.1);
+      background: #cbd5e1;
+      flex-shrink: 0;
+    }
+
+    .identity h1 {
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.25;
+      margin-bottom: 4px;
+    }
+
+    .identity .role {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .id-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.6);
+      padding: 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.9);
+    }
+
+    .id-item.full {
+      grid-column: span 2;
+    }
+
+    .id-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .id-value {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    h2 {
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: #334155;
+    }
+
+    .list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .item-box {
+      background: rgba(255, 255, 255, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+
+    .item-title {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 3px;
+      color: var(--text);
+    }
+
+    .item-sub {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 5px;
+    }
+
+    .btn {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      background: var(--text);
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 13px;
+      border-radius: 14px;
+      transition: opacity 0.2s;
+    }
+
+    .btn:active {
+      opacity: 0.85;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <!-- KARTU IDENTITAS UTAMA (ISI BARCODE ID CARD) -->
+    <section class="card">
+      <div class="id-header">
+        <span class="school-tag">SMK Prudent School</span>
+        <span class="status-pill">ID Card Digital</span>
+      </div>
+
+      <div class="profile-main">
+        <!-- Ganti foto.jpg dengan file foto pribadi kamu -->
+        <img src="foto.jpg" alt="Foto Rafa Alfaraby" class="avatar" onerror="this.src='https://ui-avatars.com/api/?name=Rafa+Alfaraby&background=0284c7&color=fff&size=200'" />
+        <div class="identity">
+          <h1>Rafa Alfaraby</h1>
+          <div class="role">Trainee</div>
+        </div>
+      </div>
+
+      <div class="id-grid">
+        <div class="id-item">
+          <div class="id-label">NISN</div>
+          <div class="id-value">[ISI NISN KAMU]</div>
+        </div>
+        <div class="id-item">
+          <div class="id-label">Kelas</div>
+          <div class="id-value">X TKJ I</div>
+        </div>
+        <div class="id-item full">
+          <div class="id-label">Jabatan / Divisi</div>
+          <div class="id-value">Trainee</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RINGKASAN PROFIL -->
+    <section class="card">
+      <h2>Profil Singkat</h2>
+      <p>
+        Pelajar Teknik Komputer dan Jaringan (X TKJ I) di SMK Prudent School Kota Tangerang yang berfokus pada administrasi terstruktur, dasar jaringan komputer, dan media visual. Terbiasa memanfaatkan <em>AI-assisted workflow</em> untuk merancang alat bantu kerja berbasis web/Python sederhana serta menyusun dokumentasi kegiatan secara rapi.
+      </p>
+    </section>
+
+    <!-- PENGALAMAN & KARYA -->
+    <section class="card">
+      <h2>Karya & Dokumentasi</h2>
+      <div class="list">
+        <div class="item-box">
+          <div class="item-title">KompreLog</div>
+          <div class="item-sub">Sistem Pencatat Progres (AI-Assisted Build)</div>
+          <p>Perancangan alur dan tampilan web ringan untuk pencatatan laporan harian serta sinkronisasi tugas secara <em>real-time</em>.</p>
+        </div>
+
+        <div class="item-box">
+          <div class="item-title">LocalDrop</div>
+          <div class="item-sub">Utilitas Transfer Jaringan Lokal (AI-Assisted Build)</div>
+          <p>Konsep alat bantu transfer file lintas perangkat (PC Windows–iPhone) dalam satu jaringan Wi-Fi tanpa internet untuk mempercepat pengiriman dokumentasi.</p>
+        </div>
+
+        <div class="item-box">
+          <div class="item-title">Administrasi & Media Visual Kompre</div>
+          <div class="item-sub">Dokumentasi Data & Desain Editorial</div>
+          <p>Penyusunan tabel inventaris perangkat, berkas administrasi kerja, serta poster infografis dan komik edukasi orisinal (karakter Raka & Nadia).</p>
+        </div>
+      </div>
+    </section>
+
+    <a href="https://github.com/rafaalfaraby10-web" target="_blank" rel="noopener" class="btn">
+      Lihat Profil GitHub (@rafaalfaraby10-web)
+    </a>
+
+    <footer>
+      Rafa Alfaraby • X TKJ I • SMK Prudent School Kota Tangerang
+    </footer>
+  </main>
+</body>
+</html>
