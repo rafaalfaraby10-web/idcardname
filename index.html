@@ -3,32 +3,60 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ID Card Digital — Rafa Alfaraby</title>
+  <title>ID Card & Portofolio — Rafa Alfaraby</title>
   <style>
     :root {
-      --bg: #eef2f6;
-      --glass: rgba(255, 255, 255, 0.72);
-      --border: rgba(255, 255, 255, 0.85);
+      --bg-base: #e8eef5;
+      --glass: rgba(255, 255, 255, 0.76);
+      --glass-inner: rgba(255, 255, 255, 0.65);
+      --border: rgba(255, 255, 255, 0.9);
       --text: #0f172a;
       --muted: #475569;
       --accent: #0284c7;
-      --badge-bg: rgba(2, 132, 199, 0.1);
+      --accent-2: #2563eb;
+      --cyan: #38bdf8;
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
     }
 
     body {
-      background: radial-gradient(circle at top left, #dbeafe, #eef2f6 50%, #e2e8f0);
+      background-color: var(--bg-base);
       color: var(--text);
       min-height: 100vh;
-      padding: 20px 16px 40px;
+      padding: 20px 15px 44px;
       display: flex;
       justify-content: center;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Animated Aurora + Subtle TKJ Tech Grid Background */
+    .bg-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background:
+        radial-gradient(circle at 15% 12%, rgba(56, 189, 248, 0.34), transparent 45%),
+        radial-gradient(circle at 85% 22%, rgba(99, 102, 241, 0.24), transparent 48%),
+        radial-gradient(circle at 50% 88%, rgba(14, 165, 233, 0.24), transparent 52%),
+        linear-gradient(160deg, #dbeafe 0%, #eef2f6 50%, #e2e8f0 100%);
+    }
+
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background-image:
+        linear-gradient(to right, rgba(15, 23, 42, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
+      background-size: 26px 26px;
+      mask-image: radial-gradient(circle at center, black 55%, transparent 100%);
+      -webkit-mask-image: radial-gradient(circle at center, black 55%, transparent 100%);
     }
 
     .container {
@@ -36,245 +64,542 @@
       max-width: 440px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 15px;
     }
 
-    .card {
-      background: var(--glass);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid var(--border);
-      border-radius: 22px;
+    /* Entrance Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      animation: fadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .delay-1 { animation-delay: 0.08s; }
+    .delay-2 { animation-delay: 0.16s; }
+    .delay-3 { animation-delay: 0.24s; }
+
+    @keyframes fadeUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* HERO ID CARD (Premium Dark-Navy Metallic Glass) */
+    .id-card {
+      position: relative;
+      border-radius: 26px;
       padding: 20px;
-      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+      color: #f8fafc;
+      background: linear-gradient(140deg, #0f172a 0%, #1e293b 52%, #0c4a6e 100%);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow:
+        0 18px 40px rgba(15, 23, 42, 0.22),
+        inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      overflow: hidden;
     }
 
-    /* ID Card Header */
-    .id-header {
+    /* Subtle circuit pattern inside ID card */
+    .id-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(rgba(56, 189, 248, 0.18) 1px, transparent 1px);
+      background-size: 16px 16px;
+      opacity: 0.55;
+      pointer-events: none;
+    }
+
+    /* Holographic specular sweep */
+    .id-card::after {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -120%;
+      width: 70%;
+      height: 200%;
+      background: linear-gradient(
+        115deg,
+        transparent 20%,
+        rgba(255, 255, 255, 0.11) 50%,
+        transparent 80%
+      );
+      transform: rotate(18deg);
+      animation: shimmer 6.5s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes shimmer {
+      0%, 55% { left: -120%; }
+      100% { left: 160%; }
+    }
+
+    .lanyard-slot {
+      width: 48px;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.22);
+      margin: -4px auto 14px;
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+
+    .id-top {
+      position: relative;
+      z-index: 1;
       display: flex;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
+      padding-bottom: 12px;
       margin-bottom: 16px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
     }
 
-    .school-tag {
+    .school-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .school-name {
       font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
+      font-weight: 800;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--accent);
+      color: var(--cyan);
     }
 
-    .status-pill {
-      font-size: 11px;
-      font-weight: 600;
-      background: var(--badge-bg);
-      color: var(--accent);
+    .school-city {
+      font-size: 10.5px;
+      color: #94a3b8;
+      margin-top: 1px;
+    }
+
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 10.5px;
+      font-weight: 700;
       padding: 4px 10px;
       border-radius: 999px;
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #e0f2fe;
     }
 
-    .profile-main {
+    .pulse-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #38bdf8;
+      box-shadow: 0 0 8px #38bdf8;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.8); }
+    }
+
+    .profile-row {
+      position: relative;
+      z-index: 1;
       display: flex;
-      gap: 16px;
       align-items: center;
-      margin-bottom: 18px;
+      gap: 15px;
+      margin-bottom: 16px;
+    }
+
+    .avatar-wrap {
+      padding: 3px;
+      border-radius: 21px;
+      background: linear-gradient(135deg, #38bdf8, #818cf8);
+      flex-shrink: 0;
+      box-shadow: 0 8px 20px rgba(2, 132, 199, 0.35);
     }
 
     .avatar {
-      width: 88px;
-      height: 88px;
+      display: block;
+      width: 84px;
+      height: 84px;
       border-radius: 18px;
       object-fit: cover;
-      border: 2px solid #ffffff;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.1);
-      background: #cbd5e1;
-      flex-shrink: 0;
+      background: #1e293b;
     }
 
     .identity h1 {
       font-size: 20px;
-      font-weight: 700;
-      line-height: 1.25;
-      margin-bottom: 4px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+      color: #ffffff;
     }
 
-    .identity .role {
-      font-size: 13px;
+    .identity .role-badge {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 12px;
       font-weight: 600;
-      color: var(--accent);
+      color: #bae6fd;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 4px 10px;
+      border-radius: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
     }
 
-    .id-grid {
+    .id-fields {
+      position: relative;
+      z-index: 1;
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      background: rgba(255, 255, 255, 0.6);
-      padding: 12px;
-      border-radius: 14px;
-      border: 1px solid rgba(255, 255, 255, 0.9);
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 9px;
     }
 
-    .id-item.full {
+    .id-tile {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      border-radius: 14px;
+      padding: 10px 12px;
+      backdrop-filter: blur(8px);
+    }
+
+    .id-tile.full {
       grid-column: span 2;
     }
 
-    .id-label {
-      font-size: 10px;
+    .tile-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 3px;
+    }
+
+    .tile-label {
+      font-size: 9.5px;
+      font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--muted);
-      font-weight: 600;
-      margin-bottom: 2px;
+      letter-spacing: 0.07em;
+      color: #94a3b8;
     }
 
-    .id-value {
+    .copy-btn {
+      border: none;
+      background: rgba(56, 189, 248, 0.2);
+      color: #bae6fd;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .copy-btn:active {
+      transform: scale(0.95);
+    }
+
+    .tile-val {
       font-size: 13.5px;
-      font-weight: 600;
-      color: var(--text);
+      font-weight: 700;
+      color: #f8fafc;
+      letter-spacing: 0.01em;
     }
 
-    h2 {
-      font-size: 14px;
+    /* FROSTED LIQUID GLASS CARDS */
+    .glass-card {
+      background: var(--glass);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
+    }
+
+    .sec-header {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 11px;
+    }
+
+    .sec-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      color: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .sec-header h2 {
+      font-size: 13.5px;
+      font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.04em;
-      color: var(--muted);
-      margin-bottom: 10px;
+      color: var(--text);
     }
 
     p {
       font-size: 13.5px;
-      line-height: 1.55;
+      line-height: 1.58;
       color: #334155;
     }
 
-    .list {
+    /* Skill Chips Strip */
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+    }
+
+    .chip {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #0369a1;
+      background: rgba(2, 132, 199, 0.1);
+      border: 1px solid rgba(2, 132, 199, 0.2);
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+
+    /* Project Items */
+    .work-list {
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
 
-    .item-box {
-      background: rgba(255, 255, 255, 0.55);
-      border: 1px solid rgba(255, 255, 255, 0.85);
-      border-radius: 14px;
-      padding: 12px 14px;
+    .work-item {
+      background: var(--glass-inner);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      border-radius: 16px;
+      padding: 13px 14px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
     }
 
-    .item-title {
-      font-size: 14px;
+    .work-item:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(2, 132, 199, 0.09);
+    }
+
+    .work-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .work-title {
+      font-size: 14.5px;
       font-weight: 700;
-      margin-bottom: 3px;
       color: var(--text);
     }
 
-    .item-sub {
+    .work-tag {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 7px;
+      background: rgba(37, 99, 235, 0.1);
+      color: #1d4ed8;
+      white-space: nowrap;
+    }
+
+    .work-tag.visual {
+      background: rgba(14, 165, 233, 0.12);
+      color: #0369a1;
+    }
+
+    .work-sub {
       font-size: 11.5px;
       font-weight: 600;
       color: var(--accent);
       margin-bottom: 5px;
     }
 
-    .btn {
-      display: block;
-      text-align: center;
+    /* Action Button */
+    .btn-github {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
       text-decoration: none;
-      background: var(--text);
+      background: linear-gradient(135deg, #0f172a, #1e293b);
       color: #ffffff;
       font-size: 13.5px;
-      font-weight: 600;
-      padding: 13px;
-      border-radius: 14px;
-      transition: opacity 0.2s;
+      font-weight: 700;
+      padding: 14px;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.16);
+      transition: transform 0.15s ease, opacity 0.15s ease;
     }
 
-    .btn:active {
-      opacity: 0.85;
+    .btn-github:active {
+      transform: scale(0.98);
+      opacity: 0.9;
     }
 
     footer {
       text-align: center;
       font-size: 11.5px;
+      font-weight: 500;
       color: var(--muted);
-      margin-top: 4px;
+      margin-top: 2px;
     }
   </style>
 </head>
 <body>
+  <div class="bg-canvas"></div>
+  <div class="bg-grid"></div>
+
   <main class="container">
-    <!-- KARTU IDENTITAS UTAMA (ISI BARCODE ID CARD) -->
-    <section class="card">
-      <div class="id-header">
-        <span class="school-tag">SMK Prudent School</span>
-        <span class="status-pill">ID Card Digital</span>
+    <!-- KARTU IDENTITAS UTAMA -->
+    <section class="id-card reveal">
+      <div class="lanyard-slot"></div>
+
+      <div class="id-top">
+        <div class="school-info">
+          <span class="school-name">SMK Prudent School</span>
+          <span class="school-city">Kota Tangerang • Teknik Komputer & Jaringan</span>
+        </div>
+        <span class="live-pill">
+          <span class="pulse-dot"></span>
+          ID DIGITAL
+        </span>
       </div>
 
-      <div class="profile-main">
-        <!-- Ganti foto.jpg dengan file foto pribadi kamu -->
-        <img src="foto.jpg" alt="Foto Rafa Alfaraby" class="avatar" onerror="this.src='https://ui-avatars.com/api/?name=Rafa+Alfaraby&background=0284c7&color=fff&size=200'" />
+      <div class="profile-row">
+        <div class="avatar-wrap">
+          <img
+            src="foto.jpg"
+            alt="Foto Rafa Alfaraby"
+            class="avatar"
+            onerror="this.src='https://ui-avatars.com/api/?name=Rafa+Alfaraby&background=0284c7&color=fff&size=240&bold=true'"
+          />
+        </div>
         <div class="identity">
           <h1>Rafa Alfaraby</h1>
-          <div class="role">Trainee</div>
+          <span class="role-badge">[ISI JABATAN KAMU]</span>
         </div>
       </div>
 
-      <div class="id-grid">
-        <div class="id-item">
-          <div class="id-label">NISN</div>
-          <div class="id-value">[ISI NISN KAMU]</div>
+      <div class="id-fields">
+        <div class="id-tile">
+          <div class="tile-head">
+            <span class="tile-label">NISN</span>
+            <button type="button" class="copy-btn" id="copyNisnBtn">Salin</button>
+          </div>
+          <div class="tile-val" id="nisnValue">[ISI NISN KAMU]</div>
         </div>
-        <div class="id-item">
-          <div class="id-label">Kelas</div>
-          <div class="id-value">X TKJ I</div>
+
+        <div class="id-tile">
+          <div class="tile-head">
+            <span class="tile-label">Kelas</span>
+          </div>
+          <div class="tile-val">X TKJ I</div>
         </div>
-        <div class="id-item full">
-          <div class="id-label">Jabatan / Divisi</div>
-          <div class="id-value">Trainee</div>
+
+        <div class="id-tile full">
+          <div class="tile-head">
+            <span class="tile-label">Jabatan / Divisi Kompre</span>
+          </div>
+          <div class="tile-val">[ISI JABATAN KAMU]</div>
         </div>
       </div>
     </section>
 
-    <!-- RINGKASAN PROFIL -->
-    <section class="card">
-      <h2>Profil Singkat</h2>
+    <!-- PROFIL SINGKAT -->
+    <section class="glass-card reveal delay-1">
+      <div class="sec-header">
+        <div class="sec-icon">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </div>
+        <h2>Profil Singkat</h2>
+      </div>
       <p>
         Pelajar Teknik Komputer dan Jaringan (X TKJ I) di SMK Prudent School Kota Tangerang yang berfokus pada administrasi terstruktur, dasar jaringan komputer, dan media visual. Terbiasa memanfaatkan <em>AI-assisted workflow</em> untuk merancang alat bantu kerja berbasis web/Python sederhana serta menyusun dokumentasi kegiatan secara rapi.
       </p>
+      <div class="chips">
+        <span class="chip">Dasar Jaringan & LAN</span>
+        <span class="chip">Administrasi Data</span>
+        <span class="chip">AI-Assisted Workflow</span>
+        <span class="chip">Desain Editorial</span>
+      </div>
     </section>
 
-    <!-- PENGALAMAN & KARYA -->
-    <section class="card">
-      <h2>Karya & Dokumentasi</h2>
-      <div class="list">
-        <div class="item-box">
-          <div class="item-title">KompreLog</div>
-          <div class="item-sub">Sistem Pencatat Progres (AI-Assisted Build)</div>
+    <!-- KARYA & DOKUMENTASI -->
+    <section class="glass-card reveal delay-2">
+      <div class="sec-header">
+        <div class="sec-icon">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        </div>
+        <h2>Karya & Dokumentasi</h2>
+      </div>
+
+      <div class="work-list">
+        <div class="work-item">
+          <div class="work-top">
+            <div class="work-title">KompreLog</div>
+            <span class="work-tag">AI-Assisted</span>
+          </div>
+          <div class="work-sub">Sistem Pencatat Progres Kompre</div>
           <p>Perancangan alur dan tampilan web ringan untuk pencatatan laporan harian serta sinkronisasi tugas secara <em>real-time</em>.</p>
         </div>
 
-        <div class="item-box">
-          <div class="item-title">LocalDrop</div>
-          <div class="item-sub">Utilitas Transfer Jaringan Lokal (AI-Assisted Build)</div>
+        <div class="work-item">
+          <div class="work-top">
+            <div class="work-title">LocalDrop</div>
+            <span class="work-tag">AI-Assisted</span>
+          </div>
+          <div class="work-sub">Utilitas Transfer File Jaringan Lokal</div>
           <p>Konsep alat bantu transfer file lintas perangkat (PC Windows–iPhone) dalam satu jaringan Wi-Fi tanpa internet untuk mempercepat pengiriman dokumentasi.</p>
         </div>
 
-        <div class="item-box">
-          <div class="item-title">Administrasi & Media Visual Kompre</div>
-          <div class="item-sub">Dokumentasi Data & Desain Editorial</div>
+        <div class="work-item">
+          <div class="work-top">
+            <div class="work-title">Administrasi & Media Visual</div>
+            <span class="work-tag visual">Dokumentasi</span>
+          </div>
+          <div class="work-sub">Inventaris Data & Desain Editorial</div>
           <p>Penyusunan tabel inventaris perangkat, berkas administrasi kerja, serta poster infografis dan komik edukasi orisinal (karakter Raka & Nadia).</p>
         </div>
       </div>
     </section>
 
-    <a href="https://github.com/rafaalfaraby10-web" target="_blank" rel="noopener" class="btn">
-      Lihat Profil GitHub (@rafaalfaraby10-web)
+    <!-- TOMBOL GITHUB -->
+    <a href="https://github.com/rafaalfaraby10-web" target="_blank" rel="noopener" class="btn-github reveal delay-3">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+      <span>GitHub (@rafaalfaraby10-web)</span>
     </a>
 
-    <footer>
+    <footer class="reveal delay-3">
       Rafa Alfaraby • X TKJ I • SMK Prudent School Kota Tangerang
     </footer>
   </main>
+
+  <script>
+    (function () {
+      const copyBtn = document.getElementById("copyNisnBtn");
+      const nisnVal = document.getElementById("nisnValue");
+      if (copyBtn && nisnVal) {
+        copyBtn.addEventListener("click", async function () {
+          const text = nisnVal.textContent.trim();
+          try {
+            await navigator.clipboard.writeText(text);
+            copyBtn.textContent = "Tersalin";
+            setTimeout(() => { copyBtn.textContent = "Salin"; }, 1800);
+          } catch (e) {
+            copyBtn.textContent = "Pilih Teks";
+            setTimeout(() => { copyBtn.textContent = "Salin"; }, 1800);
+          }
+        });
+      }
+    })();
+  </script>
 </body>
 </html>
